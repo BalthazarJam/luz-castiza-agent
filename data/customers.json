@@ -1,0 +1,769 @@
+[
+  {
+    "id": "C001",
+    "name": "Ana García López",
+    "language": "es",
+    "address": "Calle de Santa Engracia, Chamberí, Madrid",
+    "customerSince": "2023-03-01",
+    "electricity": {
+      "tariff": "Castiza Estable",
+      "powerKw": 4.6,
+      "distributor": "UFD"
+    },
+    "gas": {
+      "toll": "RL.2",
+      "distributor": "Madrileña Red de Gas"
+    },
+    "bills": [
+      {
+        "id": "C001-L-2610",
+        "supply": "luz",
+        "periodStart": "2026-09-30",
+        "periodEnd": "2026-10-31",
+        "days": 31,
+        "tariff": "Castiza Estable",
+        "readingType": "real",
+        "consumption": {
+          "punta": 58,
+          "llano": 66,
+          "valle": 104,
+          "totalKwh": 228,
+          "kwhPerDay": 7.35
+        },
+        "lines": [
+          {
+            "concept": "Término de potencia P1",
+            "detail": "4,60 kW × 31,00 €/kW año × 31/365",
+            "amount": 12.11
+          },
+          {
+            "concept": "Término de potencia P2",
+            "detail": "4,60 kW × 4,40 €/kW año × 31/365",
+            "amount": 1.72
+          },
+          {
+            "concept": "Energía punta",
+            "detail": "58 kWh × 0,140 €/kWh",
+            "amount": 8.12
+          },
+          {
+            "concept": "Energía llano",
+            "detail": "66 kWh × 0,140 €/kWh",
+            "amount": 9.24
+          },
+          {
+            "concept": "Energía valle",
+            "detail": "104 kWh × 0,140 €/kWh",
+            "amount": 14.56
+          },
+          {
+            "concept": "Financiación del bono social",
+            "detail": "31 días × 0,0244 €/día",
+            "amount": 0.76
+          },
+          {
+            "concept": "Impuesto sobre la electricidad",
+            "detail": "5,11269632 % sobre 46,51 €",
+            "amount": 2.38
+          },
+          {
+            "concept": "Alquiler del equipo de medida",
+            "detail": "31 días × 0,0267 €/día",
+            "amount": 0.83
+          },
+          {
+            "concept": "IVA",
+            "detail": "21 % sobre 49,72 €",
+            "amount": 10.44
+          }
+        ],
+        "total": 60.16
+      },
+      {
+        "id": "C001-L-2611",
+        "supply": "luz",
+        "periodStart": "2026-10-31",
+        "periodEnd": "2026-11-30",
+        "days": 30,
+        "tariff": "Castiza Estable",
+        "readingType": "real",
+        "consumption": {
+          "punta": 64,
+          "llano": 71,
+          "valle": 112,
+          "totalKwh": 247,
+          "kwhPerDay": 8.23
+        },
+        "lines": [
+          {
+            "concept": "Término de potencia P1",
+            "detail": "4,60 kW × 31,00 €/kW año × 30/365",
+            "amount": 11.72
+          },
+          {
+            "concept": "Término de potencia P2",
+            "detail": "4,60 kW × 4,40 €/kW año × 30/365",
+            "amount": 1.66
+          },
+          {
+            "concept": "Energía punta",
+            "detail": "64 kWh × 0,140 €/kWh",
+            "amount": 8.96
+          },
+          {
+            "concept": "Energía llano",
+            "detail": "71 kWh × 0,140 €/kWh",
+            "amount": 9.94
+          },
+          {
+            "concept": "Energía valle",
+            "detail": "112 kWh × 0,140 €/kWh",
+            "amount": 15.68
+          },
+          {
+            "concept": "Financiación del bono social",
+            "detail": "30 días × 0,0244 €/día",
+            "amount": 0.73
+          },
+          {
+            "concept": "Impuesto sobre la electricidad",
+            "detail": "5,11269632 % sobre 48,69 €",
+            "amount": 2.49
+          },
+          {
+            "concept": "Alquiler del equipo de medida",
+            "detail": "30 días × 0,0267 €/día",
+            "amount": 0.8
+          },
+          {
+            "concept": "IVA",
+            "detail": "21 % sobre 51,98 €",
+            "amount": 10.92
+          }
+        ],
+        "total": 62.9
+      },
+      {
+        "id": "C001-G-2608",
+        "supply": "gas",
+        "periodStart": "2026-06-15",
+        "periodEnd": "2026-08-15",
+        "days": 61,
+        "tariff": "Castiza Gas",
+        "readingType": "real",
+        "consumption": {
+          "previousReadingM3": 4520,
+          "previousReadingType": "real",
+          "currentReadingM3": 4555,
+          "m3": 35,
+          "conversionFactor": 10.62,
+          "totalKwh": 372,
+          "kwhPerDay": 6.1
+        },
+        "lines": [
+          {
+            "concept": "Término fijo",
+            "detail": "61 días × 0,38 €/día (peaje RL.2)",
+            "amount": 23.18
+          },
+          {
+            "concept": "Término variable",
+            "detail": "372 kWh × 0,072 €/kWh",
+            "amount": 26.78
+          },
+          {
+            "concept": "Impuesto especial sobre hidrocarburos",
+            "detail": "372 kWh × 0,00234 €/kWh",
+            "amount": 0.87
+          },
+          {
+            "concept": "Alquiler del contador",
+            "detail": "61 días × 0,0204 €/día",
+            "amount": 1.24
+          },
+          {
+            "concept": "IVA",
+            "detail": "21 % sobre 52,07 €",
+            "amount": 10.93
+          }
+        ],
+        "total": 63
+      },
+      {
+        "id": "C001-G-2610",
+        "supply": "gas",
+        "periodStart": "2026-08-15",
+        "periodEnd": "2026-10-15",
+        "days": 61,
+        "tariff": "Castiza Gas",
+        "readingType": "estimada",
+        "consumption": {
+          "previousReadingM3": 4555,
+          "previousReadingType": "real",
+          "currentReadingM3": 4580,
+          "m3": 25,
+          "conversionFactor": 10.58,
+          "totalKwh": 265,
+          "kwhPerDay": 4.34
+        },
+        "lines": [
+          {
+            "concept": "Término fijo",
+            "detail": "61 días × 0,38 €/día (peaje RL.2)",
+            "amount": 23.18
+          },
+          {
+            "concept": "Término variable",
+            "detail": "265 kWh × 0,072 €/kWh",
+            "amount": 19.08
+          },
+          {
+            "concept": "Impuesto especial sobre hidrocarburos",
+            "detail": "265 kWh × 0,00234 €/kWh",
+            "amount": 0.62
+          },
+          {
+            "concept": "Alquiler del contador",
+            "detail": "61 días × 0,0204 €/día",
+            "amount": 1.24
+          },
+          {
+            "concept": "IVA",
+            "detail": "21 % sobre 44,12 €",
+            "amount": 9.27
+          }
+        ],
+        "total": 53.39
+      },
+      {
+        "id": "C001-G-2612",
+        "supply": "gas",
+        "periodStart": "2026-10-15",
+        "periodEnd": "2026-12-15",
+        "days": 61,
+        "tariff": "Castiza Gas",
+        "readingType": "real",
+        "consumption": {
+          "previousReadingM3": 4580,
+          "previousReadingType": "estimada",
+          "currentReadingM3": 4690,
+          "m3": 110,
+          "conversionFactor": 10.57,
+          "totalKwh": 1163,
+          "kwhPerDay": 19.07
+        },
+        "lines": [
+          {
+            "concept": "Término fijo",
+            "detail": "61 días × 0,38 €/día (peaje RL.2)",
+            "amount": 23.18
+          },
+          {
+            "concept": "Término variable",
+            "detail": "1163 kWh × 0,072 €/kWh",
+            "amount": 83.74
+          },
+          {
+            "concept": "Impuesto especial sobre hidrocarburos",
+            "detail": "1163 kWh × 0,00234 €/kWh",
+            "amount": 2.72
+          },
+          {
+            "concept": "Alquiler del contador",
+            "detail": "61 días × 0,0204 €/día",
+            "amount": 1.24
+          },
+          {
+            "concept": "IVA",
+            "detail": "21 % sobre 110,88 €",
+            "amount": 23.28
+          }
+        ],
+        "total": 134.16
+      }
+    ]
+  },
+  {
+    "id": "C002",
+    "name": "Luis Martín Pérez",
+    "language": "es",
+    "address": "Avenida de la Albufera, Puente de Vallecas, Madrid",
+    "customerSince": "2025-11-16",
+    "electricity": {
+      "tariff": "Castiza Tres Periodos",
+      "powerKw": 5.75,
+      "distributor": "i-DE"
+    },
+    "gas": null,
+    "bills": [
+      {
+        "id": "C002-L-2611",
+        "supply": "luz",
+        "periodStart": "2026-10-16",
+        "periodEnd": "2026-11-16",
+        "days": 31,
+        "tariff": "Castiza Tres Periodos",
+        "readingType": "real",
+        "consumption": {
+          "punta": 72,
+          "llano": 88,
+          "valle": 160,
+          "totalKwh": 320,
+          "kwhPerDay": 10.32
+        },
+        "lines": [
+          {
+            "concept": "Término de potencia P1",
+            "detail": "5,75 kW × 31,00 €/kW año × 31/365",
+            "amount": 15.14
+          },
+          {
+            "concept": "Término de potencia P2",
+            "detail": "5,75 kW × 4,40 €/kW año × 31/365",
+            "amount": 2.15
+          },
+          {
+            "concept": "Energía punta",
+            "detail": "72 kWh × 0,195 €/kWh",
+            "amount": 14.04
+          },
+          {
+            "concept": "Energía llano",
+            "detail": "88 kWh × 0,130 €/kWh",
+            "amount": 11.44
+          },
+          {
+            "concept": "Energía valle",
+            "detail": "160 kWh × 0,085 €/kWh",
+            "amount": 13.6
+          },
+          {
+            "concept": "Descuento de bienvenida",
+            "detail": "10 % sobre la energía (39,08 €)",
+            "amount": -3.91
+          },
+          {
+            "concept": "Financiación del bono social",
+            "detail": "31 días × 0,0244 €/día",
+            "amount": 0.76
+          },
+          {
+            "concept": "Impuesto sobre la electricidad",
+            "detail": "5,11269632 % sobre 53,22 €",
+            "amount": 2.72
+          },
+          {
+            "concept": "Alquiler del equipo de medida",
+            "detail": "31 días × 0,0267 €/día",
+            "amount": 0.83
+          },
+          {
+            "concept": "IVA",
+            "detail": "21 % sobre 56,77 €",
+            "amount": 11.92
+          }
+        ],
+        "total": 68.69
+      },
+      {
+        "id": "C002-L-2612",
+        "supply": "luz",
+        "periodStart": "2026-11-16",
+        "periodEnd": "2026-12-16",
+        "days": 30,
+        "tariff": "Castiza Tres Periodos",
+        "readingType": "real",
+        "consumption": {
+          "punta": 118,
+          "llano": 96,
+          "valle": 150,
+          "totalKwh": 364,
+          "kwhPerDay": 12.13
+        },
+        "lines": [
+          {
+            "concept": "Término de potencia P1",
+            "detail": "5,75 kW × 31,00 €/kW año × 30/365",
+            "amount": 14.65
+          },
+          {
+            "concept": "Término de potencia P2",
+            "detail": "5,75 kW × 4,40 €/kW año × 30/365",
+            "amount": 2.08
+          },
+          {
+            "concept": "Energía punta",
+            "detail": "118 kWh × 0,195 €/kWh",
+            "amount": 23.01
+          },
+          {
+            "concept": "Energía llano",
+            "detail": "96 kWh × 0,130 €/kWh",
+            "amount": 12.48
+          },
+          {
+            "concept": "Energía valle",
+            "detail": "150 kWh × 0,085 €/kWh",
+            "amount": 12.75
+          },
+          {
+            "concept": "Financiación del bono social",
+            "detail": "30 días × 0,0244 €/día",
+            "amount": 0.73
+          },
+          {
+            "concept": "Impuesto sobre la electricidad",
+            "detail": "5,11269632 % sobre 65,70 €",
+            "amount": 3.36
+          },
+          {
+            "concept": "Alquiler del equipo de medida",
+            "detail": "30 días × 0,0267 €/día",
+            "amount": 0.8
+          },
+          {
+            "concept": "IVA",
+            "detail": "21 % sobre 69,86 €",
+            "amount": 14.67
+          }
+        ],
+        "total": 84.53
+      }
+    ]
+  },
+  {
+    "id": "C003",
+    "name": "Carmen Ruiz Navarro",
+    "language": "es",
+    "address": "Calle del Arroyo Fontarrón, Moratalaz, Madrid",
+    "customerSince": "2021-06-10",
+    "electricity": {
+      "tariff": "Castiza Estable",
+      "powerKw": 3.45,
+      "distributor": "i-DE"
+    },
+    "gas": null,
+    "bills": [
+      {
+        "id": "C003-L-2610",
+        "supply": "luz",
+        "periodStart": "2026-09-30",
+        "periodEnd": "2026-10-31",
+        "days": 31,
+        "tariff": "Castiza Estable",
+        "readingType": "real",
+        "consumption": {
+          "punta": 41,
+          "llano": 47,
+          "valle": 79,
+          "totalKwh": 167,
+          "kwhPerDay": 5.39
+        },
+        "lines": [
+          {
+            "concept": "Término de potencia P1",
+            "detail": "3,45 kW × 31,00 €/kW año × 31/365",
+            "amount": 9.08
+          },
+          {
+            "concept": "Término de potencia P2",
+            "detail": "3,45 kW × 4,40 €/kW año × 31/365",
+            "amount": 1.29
+          },
+          {
+            "concept": "Energía punta",
+            "detail": "41 kWh × 0,140 €/kWh",
+            "amount": 5.74
+          },
+          {
+            "concept": "Energía llano",
+            "detail": "47 kWh × 0,140 €/kWh",
+            "amount": 6.58
+          },
+          {
+            "concept": "Energía valle",
+            "detail": "79 kWh × 0,140 €/kWh",
+            "amount": 11.06
+          },
+          {
+            "concept": "Financiación del bono social",
+            "detail": "31 días × 0,0244 €/día",
+            "amount": 0.76
+          },
+          {
+            "concept": "Impuesto sobre la electricidad",
+            "detail": "5,11269632 % sobre 34,51 €",
+            "amount": 1.76
+          },
+          {
+            "concept": "Alquiler del equipo de medida",
+            "detail": "31 días × 0,0267 €/día",
+            "amount": 0.83
+          },
+          {
+            "concept": "IVA",
+            "detail": "21 % sobre 37,10 €",
+            "amount": 7.79
+          }
+        ],
+        "total": 44.89
+      },
+      {
+        "id": "C003-L-2611",
+        "supply": "luz",
+        "periodStart": "2026-10-31",
+        "periodEnd": "2026-11-30",
+        "days": 30,
+        "tariff": "Castiza Estable",
+        "readingType": "real",
+        "consumption": {
+          "punta": 44,
+          "llano": 50,
+          "valle": 83,
+          "totalKwh": 177,
+          "kwhPerDay": 5.9
+        },
+        "lines": [
+          {
+            "concept": "Término de potencia P1",
+            "detail": "3,45 kW × 31,00 €/kW año × 30/365",
+            "amount": 8.79
+          },
+          {
+            "concept": "Término de potencia P2",
+            "detail": "3,45 kW × 4,40 €/kW año × 30/365",
+            "amount": 1.25
+          },
+          {
+            "concept": "Energía punta",
+            "detail": "44 kWh × 0,140 €/kWh",
+            "amount": 6.16
+          },
+          {
+            "concept": "Energía llano",
+            "detail": "50 kWh × 0,140 €/kWh",
+            "amount": 7
+          },
+          {
+            "concept": "Energía valle",
+            "detail": "83 kWh × 0,140 €/kWh",
+            "amount": 11.62
+          },
+          {
+            "concept": "Financiación del bono social",
+            "detail": "30 días × 0,0244 €/día",
+            "amount": 0.73
+          },
+          {
+            "concept": "Impuesto sobre la electricidad",
+            "detail": "5,11269632 % sobre 35,55 €",
+            "amount": 1.82
+          },
+          {
+            "concept": "Alquiler del equipo de medida",
+            "detail": "30 días × 0,0267 €/día",
+            "amount": 0.8
+          },
+          {
+            "concept": "IVA",
+            "detail": "21 % sobre 38,17 €",
+            "amount": 8.02
+          }
+        ],
+        "total": 46.19
+      }
+    ]
+  },
+  {
+    "id": "C004",
+    "name": "James Taylor",
+    "language": "en",
+    "address": "Calle del Espíritu Santo, Malasaña, Madrid",
+    "customerSince": "2024-09-02",
+    "electricity": {
+      "tariff": "Castiza Estable",
+      "powerKw": 4.6,
+      "distributor": "e-distribución"
+    },
+    "gas": {
+      "toll": "RL.1",
+      "distributor": "Nedgia Madrid"
+    },
+    "bills": [
+      {
+        "id": "C004-L-2610",
+        "supply": "luz",
+        "periodStart": "2026-09-30",
+        "periodEnd": "2026-10-28",
+        "days": 28,
+        "tariff": "Castiza Estable",
+        "readingType": "real",
+        "consumption": {
+          "punta": 50,
+          "llano": 56,
+          "valle": 90,
+          "totalKwh": 196,
+          "kwhPerDay": 7
+        },
+        "lines": [
+          {
+            "concept": "Término de potencia P1",
+            "detail": "4,60 kW × 31,00 €/kW año × 28/365",
+            "amount": 10.94
+          },
+          {
+            "concept": "Término de potencia P2",
+            "detail": "4,60 kW × 4,40 €/kW año × 28/365",
+            "amount": 1.55
+          },
+          {
+            "concept": "Energía punta",
+            "detail": "50 kWh × 0,140 €/kWh",
+            "amount": 7
+          },
+          {
+            "concept": "Energía llano",
+            "detail": "56 kWh × 0,140 €/kWh",
+            "amount": 7.84
+          },
+          {
+            "concept": "Energía valle",
+            "detail": "90 kWh × 0,140 €/kWh",
+            "amount": 12.6
+          },
+          {
+            "concept": "Financiación del bono social",
+            "detail": "28 días × 0,0244 €/día",
+            "amount": 0.68
+          },
+          {
+            "concept": "Impuesto sobre la electricidad",
+            "detail": "5,11269632 % sobre 40,61 €",
+            "amount": 2.08
+          },
+          {
+            "concept": "Alquiler del equipo de medida",
+            "detail": "28 días × 0,0267 €/día",
+            "amount": 0.75
+          },
+          {
+            "concept": "IVA",
+            "detail": "21 % sobre 43,44 €",
+            "amount": 9.12
+          }
+        ],
+        "total": 52.56
+      },
+      {
+        "id": "C004-L-2612",
+        "supply": "luz",
+        "periodStart": "2026-10-28",
+        "periodEnd": "2026-11-30",
+        "days": 33,
+        "tariff": "Castiza Estable",
+        "readingType": "real",
+        "consumption": {
+          "punta": 59,
+          "llano": 66,
+          "valle": 106,
+          "totalKwh": 231,
+          "kwhPerDay": 7
+        },
+        "lines": [
+          {
+            "concept": "Término de potencia P1",
+            "detail": "4,60 kW × 31,00 €/kW año × 33/365",
+            "amount": 12.89
+          },
+          {
+            "concept": "Término de potencia P2",
+            "detail": "4,60 kW × 4,40 €/kW año × 33/365",
+            "amount": 1.83
+          },
+          {
+            "concept": "Energía punta",
+            "detail": "59 kWh × 0,140 €/kWh",
+            "amount": 8.26
+          },
+          {
+            "concept": "Energía llano",
+            "detail": "66 kWh × 0,140 €/kWh",
+            "amount": 9.24
+          },
+          {
+            "concept": "Energía valle",
+            "detail": "106 kWh × 0,140 €/kWh",
+            "amount": 14.84
+          },
+          {
+            "concept": "Financiación del bono social",
+            "detail": "33 días × 0,0244 €/día",
+            "amount": 0.81
+          },
+          {
+            "concept": "Impuesto sobre la electricidad",
+            "detail": "5,11269632 % sobre 47,87 €",
+            "amount": 2.45
+          },
+          {
+            "concept": "Alquiler del equipo de medida",
+            "detail": "33 días × 0,0267 €/día",
+            "amount": 0.88
+          },
+          {
+            "concept": "IVA",
+            "detail": "21 % sobre 51,20 €",
+            "amount": 10.75
+          }
+        ],
+        "total": 61.95
+      },
+      {
+        "id": "C004-G-2611",
+        "supply": "gas",
+        "periodStart": "2026-09-10",
+        "periodEnd": "2026-11-10",
+        "days": 61,
+        "tariff": "Castiza Gas",
+        "readingType": "real",
+        "consumption": {
+          "previousReadingM3": 1210,
+          "previousReadingType": "real",
+          "currentReadingM3": 1238,
+          "m3": 28,
+          "conversionFactor": 10.6,
+          "totalKwh": 297,
+          "kwhPerDay": 4.87
+        },
+        "lines": [
+          {
+            "concept": "Término fijo",
+            "detail": "61 días × 0,22 €/día (peaje RL.1)",
+            "amount": 13.42
+          },
+          {
+            "concept": "Término variable",
+            "detail": "297 kWh × 0,072 €/kWh",
+            "amount": 21.38
+          },
+          {
+            "concept": "Impuesto especial sobre hidrocarburos",
+            "detail": "297 kWh × 0,00234 €/kWh",
+            "amount": 0.69
+          },
+          {
+            "concept": "Alquiler del contador",
+            "detail": "61 días × 0,0204 €/día",
+            "amount": 1.24
+          },
+          {
+            "concept": "IVA",
+            "detail": "21 % sobre 36,73 €",
+            "amount": 7.71
+          }
+        ],
+        "total": 44.44
+      }
+    ]
+  }
+]
