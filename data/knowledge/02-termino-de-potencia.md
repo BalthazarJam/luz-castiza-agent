@@ -15,13 +15,21 @@ Pueden tener el mismo valor o valores distintos. Ver "Término de energía y per
 
 ## Cómo se calcula
 
-Para cada periodo: **kW contratados × días facturados × precio (€/kW y día)**.
+Los precios de potencia se expresan **por kW y año**, y en cada factura se cobra la parte proporcional a los días facturados. Para cada periodo:
+
+**kW contratados × precio (€/kW y año) × (días facturados / 365)**
 
 Ejemplo con la tarifa Castiza Estable (precios en el documento "Tarifas de Luz Castiza"), 4,6 kW en P1 y P2 y una factura de 30 días:
 
-- P1: 4,6 kW × 30 días × 0,085 €/kW día = 11,73 €
-- P2: 4,6 kW × 30 días × 0,012 €/kW día = 1,66 €
-- Total término de potencia: 13,39 € (antes de impuestos)
+- P1: 4,6 kW × 31,00 €/kW año × (30/365) = 11,72 €
+- P2: 4,6 kW × 4,40 €/kW año × (30/365) = 1,66 €
+- Total término de potencia: 13,38 € (antes de impuestos)
+
+En tu factura, el precio de potencia puede aparecer dividido en varias líneas: los peajes de transporte y distribución y los cargos (regulados por el Estado) y el margen de comercialización (de Luz Castiza). La suma es el precio total por kW y año.
+
+## Cómo se cuentan los días
+
+El día inicial del periodo de facturación no se cuenta y el día final sí. Por ejemplo, un periodo del 17 de noviembre al 5 de diciembre son 18 días.
 
 ## Qué pasa si superas tu potencia
 

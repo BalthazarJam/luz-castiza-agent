@@ -11,9 +11,10 @@ La factura de luz de Luz Castiza es mensual y tiene cuatro bloques:
 
 ## Conceptos del desglose
 
-- **Término de potencia**: pagas por la potencia que tienes contratada, uses o no la electricidad. Se calcula como kW contratados × días × precio en €/kW y día. Ver el documento "Término de potencia".
+- **Término de potencia**: pagas por la potencia que tienes contratada, uses o no la electricidad. Se calcula como kW contratados × precio en €/kW y año × (días facturados / 365). Ver el documento "Término de potencia".
 - **Término de energía**: pagas por los kWh que consumes. El precio puede depender del periodo horario. Ver el documento "Término de energía y periodos horarios".
-- **Impuesto sobre la electricidad**: un porcentaje sobre la potencia y la energía.
+- **Impuesto sobre la electricidad**: un porcentaje sobre la potencia, la energía y la financiación del bono social.
+- **Financiación del bono social**: un pequeño importe regulado que pagan todos los consumidores.
 - **Alquiler del equipo de medida**: un importe diario por el contador.
 - **Descuentos**: si tienes una promoción activa, aparece en negativo.
 - **IVA**: se aplica sobre la suma de todo lo anterior.

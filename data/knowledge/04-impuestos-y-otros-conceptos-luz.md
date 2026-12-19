@@ -4,7 +4,7 @@ Los importes exactos de cada concepto aparecen en tu factura. Este documento exp
 
 ## Impuesto sobre la electricidad
 
-Impuesto especial que fija el Estado. Se calcula como un porcentaje sobre la suma del término de potencia y el término de energía (después de descuentos). La ley fija también un importe mínimo por MWh consumido. Luz Castiza no decide este impuesto: lo recauda y lo ingresa en Hacienda.
+Impuesto especial que fija el Estado. Se calcula como un porcentaje sobre la suma del término de potencia, el término de energía (después de descuentos) y la financiación del bono social. La ley fija también un importe mínimo por MWh consumido. Luz Castiza no decide este impuesto: lo recauda y lo ingresa en Hacienda.
 
 ## Alquiler del equipo de medida
 
@@ -12,7 +12,7 @@ Importe diario por el contador inteligente, que normalmente pertenece a la distr
 
 ## Financiación del bono social
 
-Pequeño importe diario que pagan todos los consumidores para financiar el bono social (descuento para hogares vulnerables). Está regulado y aparece en las facturas del mercado libre.
+Pequeño importe que pagan todos los consumidores, tanto en el mercado libre como en la tarifa regulada, para financiar el bono social (descuento para hogares vulnerables). Está regulado.
 
 ## Bono social: ¿puedo pedirlo a Luz Castiza?
 
@@ -24,8 +24,10 @@ Se aplica al tipo general vigente sobre la suma de todo lo anterior, incluido el
 
 ## Orden de cálculo
 
-1. Término de potencia + término de energía − descuentos
-2. \+ Impuesto sobre la electricidad (sobre el punto 1)
-3. \+ Alquiler del contador + financiación del bono social
+1. Término de potencia + término de energía − descuentos + financiación del bono social
+2. \+ Impuesto sobre la electricidad (porcentaje sobre el punto 1)
+3. \+ Alquiler del contador
 4. \+ IVA (sobre todo lo anterior)
 5. = Total de la factura
+
+Ejemplo: potencia 8,55 € + energía 43,93 € + bono social 0,44 € = 52,92 €. Impuesto sobre la electricidad (5,11269632 %) = 2,71 €. Alquiler del contador = 0,48 €. Base del IVA = 52,92 + 2,71 + 0,48 = 56,11 €. IVA al 21 % = 11,78 €. Total = 67,89 €.

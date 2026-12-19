@@ -7,8 +7,8 @@ Precios sin impuestos. Luz Castiza es una empresa ficticia y estos precios son i
 Un único precio de energía a cualquier hora. Para quien no quiere pensar en horarios.
 
 - Energía: 0,140 €/kWh
-- Potencia P1: 0,085 €/kW día
-- Potencia P2: 0,012 €/kW día
+- Potencia P1: 31,00 €/kW año
+- Potencia P2: 4,40 €/kW año
 
 ## Luz: Castiza Tres Periodos
 
@@ -17,8 +17,10 @@ Precio distinto según la hora. Compensa si puedes mover consumo a horas valle (
 - Energía punta: 0,195 €/kWh
 - Energía llano: 0,130 €/kWh
 - Energía valle: 0,085 €/kWh
-- Potencia P1: 0,085 €/kW día
-- Potencia P2: 0,012 €/kW día
+- Potencia P1: 31,00 €/kW año
+- Potencia P2: 4,40 €/kW año
+
+Los precios de potencia se cobran en proporción a los días facturados. Ver "Término de potencia".
 
 ## Gas: Castiza Gas
 

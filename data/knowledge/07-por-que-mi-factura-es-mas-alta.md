@@ -20,7 +20,7 @@ Por ejemplo, el descuento de bienvenida de 12 meses. **Comprobación**: la líne
 
 ## 5. Ha cambiado el precio de tu tarifa
 
-Luz Castiza avisa de cualquier cambio de precio con al menos un mes de antelación. **Comprobación**: compara los precios unitarios (€/kWh y €/kW día) de las dos facturas.
+Luz Castiza avisa de cualquier cambio de precio con al menos un mes de antelación. Los peajes y cargos regulados por el Estado también pueden cambiar. Si el cambio cae a mitad del periodo, la factura lo muestra en dos tramos, cada uno con su precio. **Comprobación**: compara los precios unitarios (€/kWh, €/kW y año, y en gas €/día) de las dos facturas.
 
 ## 6. Más consumo en horas punta (solo Castiza Tres Periodos)
 

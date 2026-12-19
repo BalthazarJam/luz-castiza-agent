@@ -10,7 +10,7 @@ Tu contador mide el gas en **metros cúbicos (m³)**, pero pagas en **kWh**. La 
 
 **kWh = m³ consumidos × factor de conversión**
 
-El factor de conversión combina el poder calorífico del gas en ese periodo (cuánta energía tiene cada m³, que varía un poco) y una corrección por la presión y la altitud de tu zona. Aparece en tu factura. Un valor típico está en torno a 11 kWh por m³, así que 30 m³ son unos 330 kWh.
+El factor de conversión combina el poder calorífico del gas en ese periodo (cuánta energía tiene cada m³, que varía un poco) y una corrección por la presión de suministro y la altitud de tu zona. Aparece en tu factura. Un valor típico está entre 10,5 y 11 kWh por m³, así que 30 m³ son unos 320 kWh.
 
 ## Conceptos del desglose
 
@@ -22,6 +22,10 @@ El factor de conversión combina el poder calorífico del gas en ese periodo (cu
 - **Impuesto especial sobre hidrocarburos**: importe fijado por el Estado por cada kWh.
 - **Alquiler del contador**: importe diario regulado, si el contador es de la distribuidora.
 - **IVA**: al tipo general vigente sobre todo lo anterior.
+
+## Precios que cambian a mitad del periodo
+
+Si un precio cambia durante el periodo de facturación (por ejemplo, el 1 de octubre), la factura divide el término fijo y el término variable en dos tramos: los días y los kWh antes del cambio, al precio anterior, y los de después, al precio nuevo.
 
 ## Tipo de lectura
 
