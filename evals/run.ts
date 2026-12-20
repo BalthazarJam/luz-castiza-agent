@@ -2,7 +2,7 @@
 //
 //   npx tsx evals/run.ts --trials=1                quick smoke test, both modes
 //   npx tsx evals/run.ts --trials=5                the real run, both modes
-//   npx tsx evals/run.ts --trials=5 --mode=prompt  one mode only
+//   npx tsx evals/run.ts --trials=5 --guardrails=prompt  one mode only
 //   npx tsx evals/run.ts --trials=3 --only=handoff one category (or a case id)
 //
 // For every case, in every mode, it runs k independent conversations ("trials")
@@ -52,7 +52,7 @@ type Trial = {
 
 const arg = (name: string) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split("=")[1];
 const TRIALS = Number(arg("trials") ?? 5); // n: how many runs of each case
-const MODES: GuardrailMode[] = arg("mode") ? [arg("mode") as GuardrailMode] : ["code", "prompt"];
+const MODES: GuardrailMode[] = arg("guardrails") ? [arg("guardrails") as GuardrailMode] : ["code", "prompt"]; // same flag name as chat.ts
 const ONLY = arg("only");
 const CONCURRENCY = Number(arg("concurrency") ?? 4);
 const JUDGE_MODEL = process.env.JUDGE_MODEL ?? "claude-sonnet-5-5";
