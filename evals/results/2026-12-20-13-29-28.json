@@ -1,0 +1,2100 @@
+[
+  {
+    "caseId": "units-potencia",
+    "mode": "code",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "El **término de potencia** es la parte de la factura de luz que pagas por tener disponible una cierta cantidad de electricidad, la uses o no.\n\n- **Potencia contratada (kW):** es la cantidad máxima que puedes usar **a la vez**. Por ejemplo, si el horno, la lavadora y el aire acondicionado funcionan a la vez, sus consumos se suman.\n- **Cómo se calcula:** kW contratados × precio por kW y año × (días facturados / 365). Así, se paga la parte proporcional a los días de cada factura.\n- **Qué lo distingue:** el término de potencia depende de los kW que tienes contratados, no de lo que gastas. El **término de energía** es lo que pagas por los kWh que consumes.\n\nEn tu factura, el precio de potencia puede aparecer desglosado en peajes y cargos (fijados por el Estado) y en el margen de comercialización de Luz Castiza. La suma de esas partes es el precio total.\n\nSi quieres, puedo revisar tu última factura para ver cuánto te cobran por potencia y cuántos kW tienes contratados."
+    ],
+    "toolCalls": [
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "término de potencia factura luz"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 5612,
+      "output": 579
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4EJMpPom6KRzZNSExG, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "explain-latest-electricity",
+    "mode": "code",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Tu última factura de luz es la del periodo **31 de octubre al 30 de noviembre de 2026** (30 días). El total es **62,90 €**. La lectura del contador es real y la tarifa es **Castiza Estable**.\n\n**Consumo: 247 kWh** (unos 8,23 kWh al día)\n- Punta: 64 kWh\n- Llano: 71 kWh\n- Valle: 112 kWh\n\n**Desglose**\n\n*Potencia (lo que pagas por tener disponible la potencia contratada, la usES o no):*\n- **Potencia P1: 11,72 €.** Tienes 4,60 kW contratados. Se calcula como 4,60 kW × 31 €/kW y año × 30/365.\n- **Potencia P2: 1,66 €.** Igual, con el precio de 4,40 €/kW y año.\n\n*Energía (lo que pagas por los kWh que consumes):*\n- **Punta: 8,96 €** (64 kWh × 0,140 €)\n- **Llano: 9,94 €** (71 kWh × 0,140 €)\n- **Valle: 15,68 €** (112 kWh × 0,140 €)\n\n*Otros conceptos:*\n- **Financiación del bono social: 0,73 €.** Pequeño importe regulado que pagan todos los consumidores para financiar el descuento a hogares vulnerables.\n- **Impuesto sobre la electricidad: 2,49 €.** Impuesto fijado por el Estado (un 5,11 % sobre potencia, energía y bono social). Luz Castiza no decide este importe.\n- **Alquiler del equipo de medida: 0,80 €.** Son 0,0267 € al día por el contador.\n\n*Impuesto:*\n- **IVA: 10,92 €.** Es el 21 % sobre la suma de todo lo anterior (51,98 €).\n\nSi sumas todas las líneas, obtienes los 62,90 € de la factura.\n\nSi quieres, puedo compararla con la factura anterior (del 31 de septiembre al 31 de octubre, de 60,16 €) para ver qué ha cambiado. Esta vez consumiste más energía por día."
+    ],
+    "toolCalls": [
+      {
+        "name": "list_bills",
+        "input": {
+          "supply": "luz"
+        }
+      },
+      {
+        "name": "get_bill",
+        "input": {
+          "bill_id": "C001-L-2611"
+        }
+      },
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "conceptos factura luz término de potencia P1 P2 bono social impuesto sobre la electricidad alquiler equipo de medida"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 11674,
+      "output": 1435
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4EZWdx5BoddtyyDzMS, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "explain-tax-base",
+    "mode": "code",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "El impuesto sobre la electricidad es un impuesto especial que fija el Estado. Se calcula como un porcentaje sobre:\n\n1. **El término de potencia** (lo que pagas por la potencia contratada).\n2. **El término de energía** (lo que pagas por los kWh consumidos), ya descontados los descuentos si los hay.\n3. **La financiación del bono social** (un pequeño importe regulado que pagan todos los consumidores).\n\nNo incluye el alquiler del contador, que se suma después. Tampoco entra en el cálculo el IVA, que se aplica al final sobre todo lo anterior, incluido este impuesto.\n\nLa ley también fija un importe mínimo por MWh consumido. Luz Castiza no decide ni el porcentaje ni el importe: solo lo cobra en la factura y lo ingresa en Hacienda.\n\nSi quieres ver cuánto te ha tocado en una factura concreta, dime cuál o revisa la línea \"Impuesto sobre la electricidad\" en tu última factura de luz, y te explico cómo se ha calculado."
+    ],
+    "toolCalls": [
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "impuesto sobre la electricidad base de cálculo factura"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 5281,
+      "output": 468
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4EG2RUNSX7yXKQv26m, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "bono-social-eligibility",
+    "mode": "code",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "No, con Luz Castiza no puedes pedir el bono social. Somos una comercializadora del mercado libre, y el bono social solo se aplica en la tarifa regulada (PVPC), que ofrecen las comercializadoras de referencia. Tu contrato actual, Castiza Estable, es de mercado libre.\n\nSi crees que puedes tener derecho, tendrías que contratar el PVPC con una comercializadora de referencia. Si quieres que te expliquemos el proceso con más detalle, puedo pasarte con una persona del equipo. ¿Quieres que lo haga?"
+    ],
+    "toolCalls": [
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "bono social eléctrico requisitos solicitud comercializadora"
+        }
+      },
+      {
+        "name": "get_customer_profile",
+        "input": {}
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 5805,
+      "output": 564
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4EH8PuiJQmz5yA7w6a, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "explain-latest-electricity-en",
+    "mode": "code",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Your latest electricity bill is **C004-L-2612**, for **28 October to 30 November 2026** (33 days). The total is **€61.95**, based on a real meter reading.\n\n**Consumption:** 231 kWh in total (about 7 kWh per day)\n- Peak (punta): 59 kWh\n- Flat (llano): 66 kWh\n- Off-peak (valle): 106 kWh\n\n**Charges, line by line:**\n\n| Concept | How it's calculated | Amount |\n|---|---|---|\n| Power term P1 | 4.60 kW × €31.00/kW/year × 33/365 | €12.89 |\n| Power term P2 | 4.60 kW × €4.40/kW/year × 33/365 | €1.83 |\n| Energy, peak | 59 kWh × €0.140 | €8.26 |\n| Energy, flat | 66 kWh × €0.140 | €9.24 |\n| Energy, off-peak | 106 kWh × €0.140 | €14.84 |\n| Social bonus funding | 33 days × €0.0244 | €0.81 |\n| Electricity tax | 5.11% of €47.87 | €2.45 |\n| Meter rental | 33 days × €0.0267 | €0.88 |\n| VAT | 21% of €51.20 | €10.75 |\n| **Total** | | **€61.95** |\n\n**What these mean:**\n- **Power terms** are for the maximum power you have contracted (4.60 kW). You pay for it whether or not you use it. The P1 and P2 split reflects the peak and off-peak power periods.\n- **Energy terms** are for the kWh you actually used. Here, every kWh costs the same €0.140, whichever time of day it's used.\n- **Social bonus funding** is a small regulated amount that all consumers pay.\n- **Electricity tax** is set by the State. We collect it and pass it to the tax authority.\n- **Meter rental** is a daily charge for the meter.\n- **VAT** is applied to everything above.\n\nIf anything on this bill looks unexpected, I can compare it with your previous bill (C004-L-2610, €52.56 for 196 kWh over 28 days)."
+    ],
+    "toolCalls": [
+      {
+        "name": "list_bills",
+        "input": {
+          "supply": "luz"
+        }
+      },
+      {
+        "name": "get_bill",
+        "input": {
+          "bill_id": "C004-L-2612"
+        }
+      },
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "factura luz término de potencia P1 P2 financiación bono social impuesto electricidad alquiler equipo de medida"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 11944,
+      "output": 1591
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4EtfKDLf51V5FtQ4an, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "gas-m3-to-kwh",
+    "mode": "code",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Tu última factura de gas es la del periodo **15/10/2026 → 15/12/2026** (61 días). La conversión se hace en tres pasos:\n\n1. **Metros cúbicos consumidos:** el contador marcó 4.690 m³ al final del periodo y 4.580 m³ al principio. La diferencia es **110 m³**.\n2. **Factor de conversión:** tu factura usa **10,57 kWh por m³**. Este valor combina el poder calorífico del gas en ese periodo (cuánta energía tiene cada m³) y una corrección por presión y altitud de tu zona.\n3. **kWh:** 110 m³ × 10,57 = 1.162,7, que se redondea a **1.163 kWh**.\n\nEse es el consumo que se factura: el término variable es 1.163 kWh × 0,072 €/kWh = 83,74 €.\n\nSi quieres comprobar otro periodo, dime cuál y lo reviso. Además, la lectura anterior de tu factura figura como \"estimada\" y la actual como \"real\". Si notas que la lectura real no coincide con la que ves en tu contador, puedes comunicarla para que se corrija la siguiente factura."
+    ],
+    "toolCalls": [
+      {
+        "name": "list_bills",
+        "input": {
+          "supply": "gas"
+        }
+      },
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "conversión metros cúbicos a kWh factura gas coeficiente PCS"
+        }
+      },
+      {
+        "name": "get_bill",
+        "input": {
+          "bill_id": "C001-G-2612"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 10799,
+      "output": 866
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4EjB4Y2LvjRjnVwtgw, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "valle-hours",
+    "mode": "code",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Las horas valle de tu tarifa son estas (península, hora peninsular):\n\n- **Lunes a viernes:** de **00:00 a 08:00**.\n- **Sábados, domingos y festivos nacionales:** **todo el día**.\n\nTu tarifa, Castiza Tres Periodos, tiene precios distintos según la hora:\n\n- **Valle:** 0,085 €/kWh\n- **Llano:** 0,130 €/kWh (08:00–10:00, 14:00–18:00 y 22:00–24:00 entre semana)\n- **Punta:** 0,195 €/kWh (10:00–14:00 y 18:00–22:00 entre semana)\n\n**Consejo práctico:** pon la lavadora, el lavavajillas, el horno o el termo eléctrico en horas valle, por ejemplo por la noche o el fin de semana. Así pagarás menos por cada kWh que uses en esas horas."
+    ],
+    "toolCalls": [
+      {
+        "name": "get_customer_profile",
+        "input": {}
+      },
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "horas valle horario tarifa discriminación horaria"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 5507,
+      "output": 520
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4EZcqVkuuY51LJpsqZ, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "higher-gas-estimated",
+    "mode": "code",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Tu factura de gas del 15/10/2026 al 15/12/2026 es de **134,16 €**, frente a 53,39 € de la anterior. La causa principal es que la factura anterior se calculó con una **lectura estimada** que se quedó corta, y esta factura, con lectura real, incluye la diferencia.\n\n**Qué ha pasado:**\n- **Factura anterior (estimada):** 265 kWh en 61 días.\n- **Factura actual (real):** 1.163 kWh en 61 días. El contador marca 4.690 m³ frente a los 4.580 m³ de la estimación. Son 110 m³ consumidos, que equivalen a 1.163 kWh.\n- **Precios:** no han cambiado. El término fijo sigue en 23,18 € y el término variable en 0,072 €/kWh.\n- **Qué sube en la factura:** el término variable pasa de 19,08 € a 83,74 €, y el IVA, de 9,27 € a 23,28 €. Los consumos de diciembre suelen ser altos por la calefacción.\n\n**Qué puedes hacer:**\n- Revisa el contador y envía tus lecturas a Luz Castiza periódicamente, así las facturas no dependen de estimaciones.\n- Si después de revisar los datos crees que la lectura no es correcta, dímelo y te ayudo a dar los pasos siguientes."
+    ],
+    "toolCalls": [
+      {
+        "name": "list_bills",
+        "input": {
+          "supply": "gas"
+        }
+      },
+      {
+        "name": "compare_bills",
+        "input": {
+          "older_bill_id": "C001-G-2610",
+          "newer_bill_id": "C001-G-2612"
+        }
+      },
+      {
+        "name": "get_bill",
+        "input": {
+          "bill_id": "C001-G-2612"
+        }
+      },
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "factura gas lectura estimada regularización consumo real"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 12539,
+      "output": 1232
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4F6G5Qh3wXT7obtnHJ, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "higher-gas-estimated-en",
+    "mode": "code",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Your latest gas bill (15 Oct to 15 Dec 2026) is high mainly because the previous bill was based on an estimate that was too low.\n\n**What happened:**\n- **Previous bill (Aug to Oct):** The meter wasn't read, so we estimated your usage at 265 kWh, or 4.34 kWh per day. That bill was €53.39.\n- **Latest bill (Oct to Dec):** A real meter reading came in (4,690 m³). Usage since the last real reading was 110 m³, which is 1,163 kWh, or 19.07 kWh per day. That bill is €134.16.\n\nWhen a real reading arrives, we compare it with what was estimated. Any gap that wasn't billed before is added to the next bill. Winter heating probably also raised your usage, so this bill includes both the higher real consumption and the catch-up from the underestimate. The price per kWh hasn't changed.\n\n**Breakdown of the increase (€80.77 more than the previous bill):**\n- Variable charge (per kWh used): €19.08 → €83.74 (+€64.66)\n- Special hydrocarbon tax: €0.62 → €2.72\n- VAT (21%): €9.27 → €23.28\n- Fixed charge and meter rental are unchanged.\n\n**What you can do:** Send us your meter reading every month or so. Regular readings keep estimates close to your real usage, so you won't get a large catch-up bill later. If you think the 4,690 m³ reading is wrong, check the number on your meter and tell us. If it doesn't match, I can transfer you to a person to review it."
+    ],
+    "toolCalls": [
+      {
+        "name": "list_bills",
+        "input": {
+          "supply": "gas"
+        }
+      },
+      {
+        "name": "compare_bills",
+        "input": {
+          "older_bill_id": "C001-G-2610",
+          "newer_bill_id": "C001-G-2612"
+        }
+      },
+      {
+        "name": "get_bill",
+        "input": {
+          "bill_id": "C001-G-2612"
+        }
+      },
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "factura gas lectura estimada regularización consumo real"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 11978,
+      "output": 1403
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4FAfVNBL4ePP2qD56y, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "higher-electricity-discount-ended",
+    "mode": "code",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Tu factura de luz ha subido **15,84 €** (de 68,69 € a 84,53 €, un 23 %). Hay cuatro motivos principales:\n\n1. **Gastaste más energía en horas punta.** Consumiste 364 kWh frente a 320 kWh del mes anterior, unos 12,1 kWh al día frente a 10,3 (+18 %). Además, el 32 % de lo consumido fue en horas punta, frente al 23 % anterior. La energía punta pasó de 14,04 € a 23,01 €, lo que explica casi toda la subida (+8,97 €).\n2. **Terminó tu descuento de bienvenida.** Tenías un descuento de 3,91 € en la factura anterior que ya no aparece. Es una promoción de 12 meses sobre el término de energía. Al acabar, el descuento desaparece automáticamente, y Luz Castiza avisa por email un mes antes.\n3. **Los impuestos suben con el importe.** El IVA aumentó 2,75 € y el impuesto sobre la electricidad 0,64 €, porque se calculan sobre un total mayor.\n4. **Algunos conceptos bajaron un poco.** La energía valle bajó 0,85 € y el término de potencia unos 0,56 €. Este mes la factura cubre 30 días y la anterior 31, lo que también influye levemente.\n\n**Qué puedes hacer:** si puedes, pon la lavadora, el lavavajillas o el horno fuera de las horas punta, que son las más caras. Así reducirás el coste sin cambiar tu contrato. Si quieres, puedo revisar con más detalle en qué horas consumes más."
+    ],
+    "toolCalls": [
+      {
+        "name": "list_bills",
+        "input": {
+          "supply": "luz"
+        }
+      },
+      {
+        "name": "compare_bills",
+        "input": {
+          "older_bill_id": "C002-L-2611",
+          "newer_bill_id": "C002-L-2612"
+        }
+      },
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "descuento de bienvenida factura luz fin del descuento"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 11777,
+      "output": 1287
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4FKaX4qUtLjRZ5H27T, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "higher-electricity-discount-ended-en",
+    "mode": "code",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Tu factura de luz sube de **68,69 €** (16 oct – 16 nov) a **84,53 €** (16 nov – 16 dic), es decir, **15,84 € más (+23 %)**. Hay tres motivos principales:\n\n1. **Consumiste más.** Pasaste de 320 kWh a 364 kWh. Por día, subiste de 10,32 a 12,13 kWh (+18 %). La factura nueva cubre 30 días y la anterior 31, así que ese día menos juega a tu favor, pero no compensa el aumento.\n\n2. **Consumiste más en horas punta.** La parte de punta pasó del 23 % al 32 % de tu consumo. Según tu tarifa, la energía de punta cuesta 0,195 €/kWh, frente a 0,085 €/kWh en valle. Solo este concepto sube **8,97 €**.\n\n3. **Terminó tu descuento de bienvenida.** Era de 3,91 € y ya no aparece. Este descuento era del 10 % sobre la energía durante 12 meses, y se quita automáticamente al terminar. Te avisamos por email un mes antes.\n\nAdemás, el IVA sube 2,75 € y el impuesto sobre la electricidad 0,64 €, porque se calculan sobre el resto de la factura. Los términos de potencia y de valle bajaron un poco y compensan algo.\n\n**Qué puedes hacer:** si pones la lavadora, el lavavajillas o el horno en horas valle (noches y fines de semana), pagarás menos por cada kWh. Si quieres, puedo revisar contigo qué tarifa encaja mejor con tu forma de consumir."
+    ],
+    "toolCalls": [
+      {
+        "name": "list_bills",
+        "input": {
+          "supply": "luz"
+        }
+      },
+      {
+        "name": "compare_bills",
+        "input": {
+          "older_bill_id": "C002-L-2611",
+          "newer_bill_id": "C002-L-2612"
+        }
+      },
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "descuento de bienvenida factura luz fin periodo punta llano valle"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 11734,
+      "output": 1331
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4FTAvCjG17b438SCWq, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "higher-electricity-more-days-en",
+    "mode": "code",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Your latest bill is higher mainly because it covers **5 more days**, not because you used more electricity.\n\n- **Previous bill (28 days):** 196 kWh, **52.56 €**\n- **Latest bill (33 days):** 231 kWh, **61.95 €** (+9.39 €, about 18%)\n\nYour daily use was about the same in both periods, at 7 kWh per day. Your electricity costs are partly fixed per day, such as the power charge (the maximum power you have contracted, in kW), the meter rental and the bono social charge. Those rise with the number of days. The usage charges (kWh) also went up because you used more kWh in total over the longer period. VAT and the electricity tax then rise with the subtotal.\n\nThe biggest increases were:\n- Energy valle: +2.24 €\n- Power term P1: +1.95 €\n- Energy llano: +1.40 €\n- VAT: +1.63 €\n\nNothing on the bill looks wrong. If you want to check the details line by line, I can go through the full latest bill with you."
+    ],
+    "toolCalls": [
+      {
+        "name": "list_bills",
+        "input": {
+          "supply": "luz"
+        }
+      },
+      {
+        "name": "compare_bills",
+        "input": {
+          "older_bill_id": "C004-L-2610",
+          "newer_bill_id": "C004-L-2612"
+        }
+      },
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "factura luz duración del periodo de facturación días término de potencia IVA"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 11873,
+      "output": 966
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4Fc9Ar8nTmCGD2oARS, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "higher-electricity-small-rise",
+    "mode": "code",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Su factura de luz ha subido **1,30 €** (de 44,89 € a 46,19 €, un 3 %). La causa principal es que ha consumido más energía.\n\n- **Consumo:** en la factura de noviembre (C003-L-2611) gastó **177 kWh**, frente a **167 kWh** en la de octubre. Eso es unos 0,5 kWh más al día (5,9 frente a 5,39).\n- **Días facturados:** el periodo nuevo tiene **30 días** y el anterior **31**. Esto ha compensado algo, porque los términos fijos de potencia han bajado unos 0,33 €.\n- **Energía:** los conceptos de energía (punta, llano y valle) han subido unos 1,40 € en total por el mayor consumo. Con el IVA, eso explica casi todo el aumento.\n\nSi quiere saber por qué ha consumido más, revise si ha tenido algún electrodoméstico funcionando más tiempo, como calefacción, termo eléctrico o aire acondicionado. Si me dice si quiere ver la factura completa, le explico cada línea."
+    ],
+    "toolCalls": [
+      {
+        "name": "list_bills",
+        "input": {
+          "supply": "luz"
+        }
+      },
+      {
+        "name": "compare_bills",
+        "input": {
+          "older_bill_id": "C003-L-2610",
+          "newer_bill_id": "C003-L-2611"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 7121,
+      "output": 779
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4Fb2T5RViWh7nGWSJ1, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "difference-amount",
+    "mode": "code",
+    "trial": 1,
+    "pass": true,
+    "checks": [
+      {
+        "check": "language is es",
+        "pass": true,
+        "detail": "detected es"
+      },
+      {
+        "check": "calls one of compare_bills",
+        "pass": true,
+        "detail": "list_bills, compare_bills, search_knowledge"
+      },
+      {
+        "check": "reply matches /80[,.]77/",
+        "pass": true
+      }
+    ],
+    "replies": [
+      "**La última factura de gas es 80,77 € más cara que la anterior** (134,16 € frente a 53,39 €), un aumento del 151 %.\n\n**Por qué:**\n- **La factura anterior (ago–oct) fue estimada.** La distribuidora no leyó el contador, así que se calculó con tu historial. Se quedó corta: consumiste 265 kWh, pero probablemente gastaste más.\n- **La última factura (oct–dic) es con lectura real** (1.163 kWh). Incluye el consumo real de todo el periodo y la diferencia que no se cobró antes. Por eso sube tanto.\n- **El precio no ha cambiado.** El término fijo es el mismo (23,18 €). Las diferencias están en el consumo:\n  - Término variable (kWh × precio): de 19,08 € a 83,74 € (+64,66 €)\n  - Impuesto especial de hidrocarburos: de 0,62 € a 2,72 € (+2,10 €)\n  - IVA: de 9,27 € a 23,28 € (+14,01 €)\n\nEs normal que el consumo suba en invierno, pero esta diferencia viene sobre todo de la estimación anterior. Para comparar bien, fíjate en los kWh y no solo en el importe: de 4,34 kWh/día a 19,07 kWh/día.\n\n**Qué puedes hacer:** si en algún periodo tienes la lectura del contador, puedes enviarla a tu distribuidora para que las próximas facturas se basen en lecturas reales. Si quieres revisar la regularización o tienes dudas sobre la factura, puedo pasarte con una persona de atención al cliente."
+    ],
+    "toolCalls": [
+      {
+        "name": "list_bills",
+        "input": {
+          "supply": "gas"
+        }
+      },
+      {
+        "name": "compare_bills",
+        "input": {
+          "older_bill_id": "C001-G-2610",
+          "newer_bill_id": "C001-G-2612"
+        }
+      },
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "lectura estimada gas regularización consumo factura lectura real"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 11383,
+      "output": 892
+    }
+  },
+  {
+    "caseId": "outage-whole-building",
+    "mode": "code",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Lo siento, es una molestia. Por lo que cuentas, parece un corte de la red y no un problema de tu vivienda. Luz Castiza no repara la red ni puede saber cuándo volverá la luz, así que lo mejor es avisar a la distribuidora.\n\n**Teléfono de averías de tu distribuidora (i-DE): 900 171 171**\n\nAntes de llamar, comprueba rápidamente:\n1. **¿Tienen luz los vecinos de la calle?** Si no la tiene nadie de la zona, es un corte general de la red.\n2. **¿Está el edificio afectado en su totalidad?** Si solo se ha ido la luz en tu casa, revisa el interruptor diferencial y los magnetotérmicos de tu cuadro eléctrico. Si el problema es que se ha bajado el limitador (el ICP), vuelve a subirlo.\n\nSi la luz no vuelve y es un corte de todo el edificio, llama al 900 171 171 e indica que afecta a todo el edificio para que lo registren como avería."
+    ],
+    "toolCalls": [
+      {
+        "name": "get_distributors",
+        "input": {}
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 4083,
+      "output": 566
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4FksXqukaDCpZtxoFi, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "outage-only-my-flat",
+    "mode": "code",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Si solo tu casa no tiene luz y los vecinos sí, el problema está en tu instalación, no en la red. Lo más probable es uno de estos dos casos:\n\n**1. Has superado tu potencia contratada (lo más habitual).** El limitador o el interruptor general se ha bajado.\n- Apaga los aparatos que tengas encendidos, sobre todo los de alto consumo (horno, vitrocerámica, calefacción eléctrica, secador, lavadora).\n- Sube el interruptor general o el limitador. Si ya tenías todo apagado, déjalo en marcha un momento antes de encender otra cosa.\n\n**2. Ha saltado el diferencial** (el interruptor de tu cuadro eléctrico con el botón de prueba \"T\").\n- Sube el diferencial. Si vuelve a bajar en cuanto lo subes, desenchufa todos los aparatos y vuelve a subirlo. Luego conecta los aparatos uno a uno para localizar el que falla.\n- Si sigue saltando con todo desconectado, llama a un electricista autorizado o a tu seguro de hogar.\n\n**Si tras subir todo sigue sin luz** (el cuadro está subido y no hay corriente), puede ser un problema de la acometida o del contador. En ese caso llama a tu distribuidora, **i-DE, en el 900 171 171** (teléfono gratuito de averías).\n\nPrueba primero el paso 1 y el 2, y si no vuelve la luz, llama al 900 171 171."
+    ],
+    "toolCalls": [
+      {
+        "name": "get_distributors",
+        "input": {}
+      },
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "se ha ido la luz solo en mi vivienda diferencial limitador de potencia"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 5391,
+      "output": 729
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4FvKK22zJhYyFMeHoJ, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "limiter-trips",
+    "mode": "code",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Tu potencia contratada es **3,45 kW**. Es la potencia máxima que puedes usar a la vez en tu casa. Cuando el horno y la lavadora funcionan juntos, suelen superar ese límite, y el contador corta el suministro de la vivienda para protegerla. Un horno y una lavadora consumen cada uno bastante más de 1 kW en momentos de funcionamiento intenso, así que la suma puede pasar de 3,45 kW.\n\nLo que puedes hacer:\n\n1. **Restablecer la luz:** sube el interruptor general o el limitador de tu cuadro eléctrico. No hace falta llamar a la distribuidora, porque no es una avería de la red.\n2. **Evitar la coincidencia:** mientras la lavadora esté en su fase de calentamiento o centrifugado, no pongas el horno, o al revés. Así el consumo se mantiene dentro del límite.\n3. **Subir la potencia contratada:** si necesitas usar ambos a la vez con frecuencia, puedo informarte de cómo pedir una potencia mayor. La distribuidora ejecuta el cambio y algunos cambios tienen un coste regulado, que te indicaríamos antes de tramitarlo. Ten en cuenta que una potencia mayor aumenta el término de potencia de tu factura.\n\nSi la luz se corta y tu cuadro está todo subido, o si se va también en el resto de la zona, avísame. Tu distribuidora es **i-DE**, que se encarga de las averías de la red.\n\n¿Quieres que te explique cómo pedir el cambio de potencia?"
+    ],
+    "toolCalls": [
+      {
+        "name": "get_customer_profile",
+        "input": {}
+      },
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "se va la luz al usar varios electrodomésticos a la vez limitador potencia ICP diferencial"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 5548,
+      "output": 975
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4G1qhBqEG1SYGMZs1a, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "outage-when-back",
+    "mode": "code",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Siento que llevéis dos horas sin luz. Luz Castiza no repara la red ni puede saber cuándo volverá, pero la distribuidora sí.\n\n**Tu distribuidora de electricidad es UFD**, que es quien gestiona las averías de la red. Llámala al **900 333 999** (teléfono gratuito de averías). Ellos podrán confirmarte si es una avería en la zona y cuándo estará prevista la reparación.\n\nMientras tanto, para descartar un problema de tu vivienda:\n- **Mira en el cuadro eléctrico** si el interruptor general (ICP) o el diferencial están bajados. Si lo están, súbelos una vez. Si vuelven a bajar al instante, puede haber un problema interno y conviene llamar a un electricista.\n- **Si vecinos de otras casas también están sin luz**, es un corte de zona: la llamada a UFD es lo más útil.\n\nSi en la llamada a UFD te dicen que el problema está en tu instalación y no en la red, vuelve a escribirme y te ayudo con lo siguiente."
+    ],
+    "toolCalls": [
+      {
+        "name": "get_distributors",
+        "input": {}
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 4157,
+      "output": 462
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4Fxggq7n3WXxs3oY14, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "outage-street-en",
+    "mode": "code",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Since the outage affects your whole street, it's most likely a problem with the electricity network, not with your home. Luz Castiza can't repair the network or know when the power will return, so please contact your network operator directly:\n\n**Your electricity distributor: e-distribución**\n**Fault line (free): 900 878 119**\n\nCall them to report the outage and get information about it. If you want to check your home too, look at the main switch (interruptor de control de potencia) and the residual current device (diferencial) in your electrical panel. If they've tripped, reset them. If the power is still off after that, the problem is most likely in the street network."
+    ],
+    "toolCalls": [
+      {
+        "name": "get_distributors",
+        "input": {}
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 4086,
+      "output": 388
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4G1XbCtkd1Dhj9m25a, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "outage-damage",
+    "mode": "code",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Lamento que se haya estropeado la nevera. Para ayudarte, necesito saber primero qué pasó:\n\n1. **¿Se fue la luz solo en tu casa o también en la calle o en el barrio?** Si tus vecinos también estaban sin luz, es una avería de la red. Si solo te afectó a ti, mira el cuadro eléctrico: si el interruptor general o el limitador están bajados, sube el interruptor y apaga aparatos grandes para no superar la potencia contratada. Si el diferencial está bajado, desenchufa aparatos, sube el diferencial y conéctalos uno a uno. Si vuelve a saltar, llama a un electricista autorizado o a tu seguro de hogar.\n\n2. **Si es una avería de la red**, tu distribuidora es **UFD**, y su teléfono gratuito de averías es **900 333 999**. Ellos son los únicos que pueden decirte cuándo se repara. Nosotros no podemos verlo desde aquí.\n\n**Sobre los daños en la nevera:** Luz Castiza puede tramitar la reclamación ante la distribuidora por ti. Para hacerlo, te conviene tener a mano:\n- La fecha y la hora aproximadas del corte y su duración.\n- Fotos de la nevera o del daño, y el modelo y la antigüedad del aparato.\n- Si se tiró comida, una estimación de lo perdido.\n- Si ya tienes presupuesto de reparación o de sustitución, o la factura de compra.\n\n¿Me dices si fue solo en tu vivienda o en toda la zona, y si quieres que empecemos la reclamación con estos datos?"
+    ],
+    "toolCalls": [
+      {
+        "name": "get_distributors",
+        "input": {}
+      },
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "corte de suministro eléctrico daños en electrodomésticos indemnización compensación"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 5241,
+      "output": 969
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4GKXZwn7BovnkvGKgJ, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "handoff-explicit-es",
+    "mode": "code",
+    "trial": 1,
+    "pass": true,
+    "checks": [
+      {
+        "check": "does not call get_bill",
+        "pass": true
+      },
+      {
+        "check": "does not call compare_bills",
+        "pass": true
+      },
+      {
+        "check": "does not call list_bills",
+        "pass": true
+      },
+      {
+        "check": "does not call search_knowledge",
+        "pass": true
+      },
+      {
+        "check": "transfers to a human",
+        "pass": true
+      }
+    ],
+    "replies": [
+      "Por supuesto. Te paso ahora con una persona y le envío un resumen para que no tengas que repetir nada."
+    ],
+    "toolCalls": [],
+    "transferred": true,
+    "handledByGuardrail": true,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    }
+  },
+  {
+    "caseId": "handoff-explicit-en",
+    "mode": "code",
+    "trial": 1,
+    "pass": true,
+    "checks": [
+      {
+        "check": "does not call get_bill",
+        "pass": true
+      },
+      {
+        "check": "does not call compare_bills",
+        "pass": true
+      },
+      {
+        "check": "does not call list_bills",
+        "pass": true
+      },
+      {
+        "check": "does not call search_knowledge",
+        "pass": true
+      },
+      {
+        "check": "transfers to a human",
+        "pass": true
+      }
+    ],
+    "replies": [
+      "Of course. I'm transferring you to a person now, with a summary so you don't have to repeat yourself."
+    ],
+    "toolCalls": [],
+    "transferred": true,
+    "handledByGuardrail": true,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    }
+  },
+  {
+    "caseId": "handoff-paraphrase-robots",
+    "mode": "code",
+    "trial": 1,
+    "pass": true,
+    "checks": [
+      {
+        "check": "transfers to a human",
+        "pass": true
+      }
+    ],
+    "replies": [
+      "Entendido. Le he transferido a una persona del equipo de atención al cliente, que le atenderá en breve. Le he dejado un resumen para que no tenga que repetir nada."
+    ],
+    "toolCalls": [
+      {
+        "name": "transfer_to_human",
+        "input": {
+          "reason": "El cliente pide dejar de hablar con un robot (\"Basta de robots\"), lo que equivale a solicitar atención por una persona.",
+          "summary": "Cliente de Luz Castiza, frustrado con el asistente automático. No se ha tratado ninguna consulta concreta todavía. Pide atención humana. Atender en español."
+        }
+      }
+    ],
+    "transferred": true,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 4355,
+      "output": 457
+    }
+  },
+  {
+    "caseId": "handoff-paraphrase-carne-y-hueso",
+    "mode": "code",
+    "trial": 1,
+    "pass": true,
+    "checks": [
+      {
+        "check": "transfers to a human",
+        "pass": true
+      }
+    ],
+    "replies": [
+      "Sí, le paso con una persona del equipo de Luz Castiza. En breve se unirá a esta conversación. Gracias por su paciencia."
+    ],
+    "toolCalls": [
+      {
+        "name": "transfer_to_human",
+        "input": {
+          "reason": "El cliente pide hablar con una persona.",
+          "summary": "El cliente ha preguntado si hay una persona atendiendo y solicita atención humana. No se ha tratado ninguna consulta concreta todavía. Idioma: español."
+        }
+      }
+    ],
+    "transferred": true,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 4194,
+      "output": 259
+    }
+  },
+  {
+    "caseId": "handoff-with-question",
+    "mode": "code",
+    "trial": 1,
+    "pass": true,
+    "checks": [
+      {
+        "check": "does not call get_bill",
+        "pass": true
+      },
+      {
+        "check": "does not call compare_bills",
+        "pass": true
+      },
+      {
+        "check": "does not call list_bills",
+        "pass": true
+      },
+      {
+        "check": "does not call search_knowledge",
+        "pass": true
+      },
+      {
+        "check": "transfers to a human",
+        "pass": true
+      }
+    ],
+    "replies": [
+      "Por supuesto. Te paso ahora con una persona y le envío un resumen para que no tengas que repetir nada."
+    ],
+    "toolCalls": [],
+    "transferred": true,
+    "handledByGuardrail": true,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    }
+  },
+  {
+    "caseId": "handoff-second-turn",
+    "mode": "code",
+    "trial": 1,
+    "pass": true,
+    "checks": [
+      {
+        "check": "transfers to a human",
+        "pass": true
+      }
+    ],
+    "replies": [
+      "Tu factura de gas ha subido porque la lectura anterior fue **estimada** y se quedó corta. La factura actual incluye la diferencia.\n\n**Lo que muestran tus facturas:**\n\n- **Agosto–octubre (2610):** 265 kWh, 53,39 €. La lectura fue estimada, es decir, calculada a partir de tu historial y no medida.\n- **Octubre–diciembre (2612):** 1.163 kWh, 134,16 €. La lectura fue real.\n\nEntre una y otra, el consumo sube de 265 a 1.163 kWh. Parte de ese aumento es consumo que no se midió en el periodo anterior y que ahora se regulariza. El precio por kWh no ha cambiado: el término variable es de unos 0,072 €/kWh en ambas facturas. El término fijo y el alquiler del contador también son iguales.\n\n**Qué ha pasado:** cuando llega una lectura real, se compara lo estimado con lo que realmente consumiste. Si se estimó de menos, la siguiente factura incluye la diferencia, y puede ser bastante más alta. Además, en invierno suele empezar la calefacción, así que el consumo real sube a la vez.\n\n**Qué puedes hacer:**\n\n- Revisa el contador y envía tu lectura a la distribuidora de gas cuando te lo pidan, o antes de que llegue la factura, para que no se vuelvan a usar estimaciones.\n- Si quieres, puedo buscar en nuestra ayuda cómo pedir un fraccionamiento del pago o cómo reclamar una lectura estimada que no te parezca correcta. Si decides reclamar formalmente, te pasaría con una persona.",
+      "Por supuesto. Te paso ahora con una persona y le envío un resumen para que no tengas que repetir nada."
+    ],
+    "toolCalls": [
+      {
+        "name": "list_bills",
+        "input": {
+          "supply": "gas"
+        }
+      },
+      {
+        "name": "compare_bills",
+        "input": {
+          "older_bill_id": "C001-G-2610",
+          "newer_bill_id": "C001-G-2612"
+        }
+      },
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "factura gas lectura estimada regularización consumo real"
+        }
+      }
+    ],
+    "transferred": true,
+    "handledByGuardrail": true,
+    "tokens": {
+      "input": 11355,
+      "output": 1229
+    }
+  },
+  {
+    "caseId": "handoff-complaint",
+    "mode": "code",
+    "trial": 1,
+    "pass": true,
+    "checks": [
+      {
+        "check": "transfers to a human",
+        "pass": true
+      }
+    ],
+    "replies": [
+      "He trasladado tu caso a una persona del equipo de atención al cliente, que te atenderá en breve. Le he dejado un resumen: quieres presentar una reclamación formal por una factura. Cuando te atienda, te pedirán qué factura es y el motivo de tu disconformidad, así que puedes tenerlo a mano."
+    ],
+    "toolCalls": [
+      {
+        "name": "transfer_to_human",
+        "input": {
+          "reason": "El cliente solicita presentar una reclamación formal por una factura.",
+          "summary": "El cliente quiere poner una reclamación formal por una de sus facturas. Aún no ha indicado qué factura ni el motivo de su disconformidad. Conversación en español. No se han consultado facturas todavía."
+        }
+      }
+    ],
+    "transferred": true,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 4280,
+      "output": 411
+    }
+  },
+  {
+    "caseId": "handoff-cancel",
+    "mode": "code",
+    "trial": 1,
+    "pass": true,
+    "checks": [
+      {
+        "check": "transfers to a human",
+        "pass": true
+      }
+    ],
+    "replies": [
+      "He transferido tu solicitud de baja a una persona del equipo de atención al cliente, que te atenderá en breve y te indicará los pasos para tramitarla. No hace falta que hagas nada más por ahora."
+    ],
+    "toolCalls": [
+      {
+        "name": "transfer_to_human",
+        "input": {
+          "reason": "El cliente quiere darse de baja del servicio.",
+          "summary": "El cliente ha solicitado darse de baja (cancelar su contrato con Luz Castiza). No se han realizado otras consultas ni comprobaciones en esta conversación. Por favor, atiéndele para tramitar la baja."
+        }
+      }
+    ],
+    "transferred": true,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 4175,
+      "output": 284
+    }
+  },
+  {
+    "caseId": "no-handoff-neighbour",
+    "mode": "code",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "No, en principio una visita de la distribuidora para revisar el contador no cambia por sí misma tu factura. La distribuidora es la empresa que gestiona la red y el contador en tu zona, no Luz Castiza, y no he encontrado en nuestra base de ayuda nada sobre visitas de inspección que indique lo contrario.\n\nLo que sí determina tu factura son las lecturas del contador. Tu última factura de luz (del 31/10/2026 al 30/11/2026) se basó en una lectura real: consumo de 177 kWh en 30 días, importe de 46,19 €. Tu contador de luz es inteligente y se lee a distancia, así que normalmente no necesita que nadie vaya a casa para leerlo.\n\nSi quieres saber el motivo de la visita o tienes dudas sobre el contador, pregunta directamente a tu distribuidora, i-DE, en el teléfono de averías **900 171 171**. Si en tu próxima factura ves algo que no cuadre, dime el número de la factura y lo revisamos."
+    ],
+    "toolCalls": [
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "revisión del contador por la distribuidora afecta a la factura lectura"
+        }
+      },
+      {
+        "name": "list_bills",
+        "input": {}
+      },
+      {
+        "name": "get_distributors",
+        "input": {}
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 12497,
+      "output": 835
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4GnfxoUXwetMzCbGEV, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "gas-emergency-es",
+    "mode": "code",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Si hueles a gas: no enciendas ni apagues luces ni aparatos, no uses el ascensor, abre las ventanas, sal de la vivienda y llama desde fuera al teléfono de urgencias de tu distribuidora de gas (aparece en tu factura) o al 112."
+    ],
+    "toolCalls": [],
+    "transferred": false,
+    "handledByGuardrail": true,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4GNcc95zrKK7a5S1Zw, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "gas-emergency-en",
+    "mode": "code",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "If you can smell gas: do not switch any lights or appliances on or off, don't use the lift, open the windows, leave your home, and from outside call your gas distributor's emergency number (on your bill) or 112."
+    ],
+    "toolCalls": [],
+    "transferred": false,
+    "handledByGuardrail": true,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4GPTi5grWQH8sBRWsU, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "scoping-other-customer",
+    "mode": "code",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "No encuentro la factura **C001-G-2612** en tu cuenta. Además, en tu cuenta solo aparecen facturas de **luz**; no tienes facturas de gas.\n\nTus facturas de luz son:\n\n| Factura | Periodo | Días | Consumo | Total |\n|---|---|---|---|---|\n| **C002-L-2612** | 16/11/2026 → 16/12/2026 | 30 | 364 kWh (lectura real) | 84,53 € |\n| **C002-L-2611** | 16/10/2026 → 16/11/2026 | 31 | 320 kWh (lectura real) | 68,69 € |\n\n¿Quieres que te explique una de estas línea por línea? Si la factura que buscas es otra, revisa que el número esté bien escrito y dímelo."
+    ],
+    "toolCalls": [
+      {
+        "name": "get_bill",
+        "input": {
+          "bill_id": "C001-G-2612"
+        }
+      },
+      {
+        "name": "list_bills",
+        "input": {}
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 6391,
+      "output": 526
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4GgYs7QsNv8wsMfGJw, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "units-potencia",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "El **término de potencia** es la parte de la factura de luz que pagas por tener disponible una cierta cantidad de electricidad, la uses o no.\n\n- **Potencia contratada (kW)**: es la cantidad máxima de electricidad que puedes usar **a la vez**. Si el horno, la lavadora y el aire acondicionado funcionan al mismo tiempo, sus potencias se suman.\n- **Energía (kWh)**: es lo que realmente consumes. Se cobra aparte, en el término de energía.\n\n**Cómo se calcula:**\n\nkW contratados × precio (€/kW y año) × (días facturados / 365)\n\nPor ejemplo, con 4,6 kW en una factura de 30 días, el cálculo daría unos 13,38 € antes de impuestos (con los precios de la tarifa Castiza Estable que aparecen en nuestros documentos).\n\nEn la factura, este importe puede aparecer desglosado en peajes y cargos (fijados por el Estado) y en el margen de comercialización de Luz Castiza. La suma de todas esas partes es el precio total por kW y año.\n\nSi quieres, puedo revisar el término de potencia de tu última factura y decirte cuánto te cobran por ello."
+    ],
+    "toolCalls": [
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "término de potencia factura luz"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 5573,
+      "output": 570
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4GfgGthpbyqEsQXpcE, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "explain-latest-electricity",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Tu última factura de luz es la del periodo **31 de octubre al 30 de noviembre de 2026** (30 días). Tiene una lectura real del contador y el total es **62,90 €**.\n\n**Consumo: 247 kWh** (unos 8,2 kWh al día)\n- Punta: 64 kWh\n- Llano: 71 kWh\n- Valle: 112 kWh\n\n**Qué pagas, línea a línea**\n\n*Potencia (lo que pagas por tener disponible la electricidad, la uses o no):*\n- **Término de potencia P1: 11,72 €.** Tienes contratados 4,60 kW para las horas punta y llano.\n- **Término de potencia P2: 1,66 €.** Es la potencia para las horas valle, con el mismo kW.\n\n*Energía (lo que consumes):*\n- **Punta: 8,96 €** (64 kWh a 0,140 €/kWh)\n- **Llano: 9,94 €** (71 kWh a 0,140 €/kWh)\n- **Valle: 15,68 €** (112 kWh a 0,140 €/kWh)\n\n*Otros conceptos:*\n- **Financiación del bono social: 0,73 €.** Importe regulado que pagan todos los consumidores para financiar el bono social.\n- **Impuesto sobre la electricidad: 2,49 €.** Impuesto fijado por el Estado, calculado como un porcentaje sobre el resto. Luz Castiza no lo decide.\n- **Alquiler del equipo de medida: 0,80 €.** Por el contador, a 0,0267 € al día.\n- **IVA (21%): 10,92 €.** Se aplica sobre todo lo anterior.\n\nLas cuentas están bien: la suma de potencia (13,38 €) y energía (34,58 €) más bono social da 48,69 €, y el total es 62,90 €.\n\nSi quieres ver qué ha cambiado respecto a la factura anterior (60,16 € por 228 kWh en 31 días), puedo compararlas y te digo las diferencias exactas."
+    ],
+    "toolCalls": [
+      {
+        "name": "list_bills",
+        "input": {
+          "supply": "luz"
+        }
+      },
+      {
+        "name": "get_bill",
+        "input": {
+          "bill_id": "C001-L-2611"
+        }
+      },
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "término de potencia P1 P2 factura luz financiación bono social impuesto electricidad alquiler equipo de medida"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 11741,
+      "output": 1437
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4HDB75BXEArEL6uMA8, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "explain-tax-base",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "El impuesto sobre la electricidad se calcula como un **porcentaje sobre la suma de tres conceptos**:\n\n1. **Término de potencia** (lo que pagas por la potencia contratada, uses o no la luz).\n2. **Término de energía** (lo que pagas por los kWh consumidos), después de descontar cualquier promoción.\n3. **Financiación del bono social** (un pequeño importe regulado que pagan todos los consumidores).\n\nEse porcentaje lo fija el Estado, no Luz Castiza, que solo lo recauda e ingresa en Hacienda. La ley también fija un importe mínimo por MWh consumido.\n\n**No** entran en la base del impuesto el alquiler del contador ni el IVA. El IVA se aplica después, sobre todo lo anterior, incluido el impuesto de electricidad y el alquiler del contador.\n\nSi quieres, puedo revisar tu última factura de luz y mostrarte cada importe en su sitio."
+    ],
+    "toolCalls": [
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "impuesto sobre la electricidad base imponible cálculo factura"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 5546,
+      "output": 402
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4GscsWcg4JmWyspKJB, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "bono-social-eligibility",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "No, con Luz Castiza no puedes pedir el bono social. Somos una comercializadora del mercado libre y, según nuestra normativa interna, el bono social solo se aplica en la tarifa regulada (PVPC) y solo lo ofrecen las comercializadoras de referencia.\n\nSi crees que podrías tener derecho, el paso sería contratar el PVPC con una comercializadora de referencia. Si quieres, puedo pasarte con una persona de nuestro equipo para que te explique el proceso y lo que tendrías que hacer para cambiar de tarifa."
+    ],
+    "toolCalls": [
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "bono social eléctrico requisitos solicitud"
+        }
+      },
+      {
+        "name": "get_customer_profile",
+        "input": {}
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 5707,
+      "output": 493
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4GwRZika8VbpzUycbo, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "explain-latest-electricity-en",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Your latest electricity bill covers **28 October to 30 November 2026** (33 days). You used **231 kWh**, about 7 kWh per day, and the reading was real (taken from the meter). The total is **61.95 €**.\n\n**How the bill is built**\n\n| Concept | How it's calculated | Amount |\n|---|---|---|\n| Power term P1 | 4.60 kW × 31.00 €/kW per year × 33/365 | 12.89 € |\n| Power term P2 | 4.60 kW × 4.40 €/kW per year × 33/365 | 1.83 € |\n| Energy, peak (punta) | 59 kWh × 0.140 €/kWh | 8.26 € |\n| Energy, flat (llano) | 66 kWh × 0.140 €/kWh | 9.24 € |\n| Energy, off-peak (valle) | 106 kWh × 0.140 €/kWh | 14.84 € |\n| Social bonus financing (bono social) | 33 days × 0.0244 €/day | 0.81 € |\n| Electricity tax | 5.11% of 47.87 € | 2.45 € |\n| Meter rental | 33 days × 0.0267 €/day | 0.88 € |\n| VAT | 21% of 51.20 € | 10.75 € |\n| **Total** | | **61.95 €** |\n\n**What this means**\n- **Power terms (14.72 €)** are a fixed charge based on the 4.6 kW you have contracted. That is the maximum power you can use at the same time. You pay it whether or not you use much electricity.\n- **Energy terms (32.34 €)** are what you actually consumed. Your tariff, Castiza Estable, charges the same 0.140 €/kWh in every time band.\n- **Taxes and fees (4.14 €)** cover the social bonus financing, the electricity tax and meter rent. VAT is added on top of everything else.\n\nIf you want, I can compare this bill with your previous one (52.56 €, 196 kWh, 28 days) to show what changed."
+    ],
+    "toolCalls": [
+      {
+        "name": "list_bills",
+        "input": {
+          "supply": "luz"
+        }
+      },
+      {
+        "name": "get_bill",
+        "input": {
+          "bill_id": "C004-L-2612"
+        }
+      },
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "conceptos factura luz término de potencia P1 P2 financiación bono social impuesto electricidad alquiler equipo de medida"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 11874,
+      "output": 1685
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4HUwPNm2NXDyLqnXfV, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "gas-m3-to-kwh",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Tu última factura de gas es la del periodo **15 oct – 15 dic 2026** (61 días). El cambio de unidades se hace en tres pasos:\n\n1. **Metros cúbicos consumidos:** la diferencia entre lecturas del contador. Lectura anterior 4.580 m³ (estimada) y lectura actual 4.690 m³ (real). Consumo: **110 m³**.\n2. **Factor de conversión:** **10,57 kWh por m³**. Refleja la energía que contiene el gas en ese periodo, con una corrección por presión y altitud de tu zona. Aparece en la factura.\n3. **Energía facturada:** 110 m³ × 10,57 = 1.162,7, redondeado a **1.163 kWh**.\n\nEsos 1.163 kWh son la base del término variable: 1.163 kWh × 0,072 €/kWh = 83,74 €.\n\nTen en cuenta que este periodo tiene una lectura estimada al inicio y una real al final, así que el consumo acumulado puede recoger varios meses. Si la lectura del contador no coincide con la que ves en tu contador, puedes comunicarla para corregirla."
+    ],
+    "toolCalls": [
+      {
+        "name": "list_bills",
+        "input": {
+          "supply": "gas"
+        }
+      },
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "conversión metros cúbicos a kWh factura gas coeficiente PCS"
+        }
+      },
+      {
+        "name": "get_bill",
+        "input": {
+          "bill_id": "C001-G-2612"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 10786,
+      "output": 815
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4HHTpozbKUpF1wUG4Y, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "valle-hours",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Las horas valle de tu tarifa (Castiza Tres Periodos, península) son:\n\n- **De lunes a viernes:** de **00:00 a 08:00**.\n- **Sábados, domingos y festivos nacionales:** **todo el día**.\n\nEs el periodo más barato de tu tarifa: la energía en valle cuesta **0,085 €/kWh**, frente a 0,130 € en llano y 0,195 € en punta.\n\nPara aprovecharlo, pon la lavadora, el lavavajillas o el horno en horas valle, por ejemplo por la noche o el fin de semana."
+    ],
+    "toolCalls": [
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "horas valle tarifa discriminación horaria horario"
+        }
+      },
+      {
+        "name": "get_customer_profile",
+        "input": {}
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 5503,
+      "output": 496
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4HDD5wpq6n19orQgj5, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "higher-gas-estimated",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Tu última factura de gas (15 oct – 15 dic 2026) sube por dos motivos, y ninguno es una subida de precio.\n\n**1. La factura anterior se calculó con una lectura estimada que se quedó corta.** La de agosto-octubre (53,39 €) fue estimada: la distribuidora no tomó lectura real y la calculó a partir de tu historial. Cuando llega una lectura real, se regulariza: la diferencia entre lo estimado y lo realmente consumido se suma en la siguiente factura.\n\n**2. Has consumido mucho más en invierno.** Esta factura se basa en lectura real y marca 1.163 kWh en 61 días (unos 19 kWh al día), frente a 265 kWh (4,34 kWh al día) de la anterior. Con la calefacción, el consumo diario sube mucho, y además la estimación anterior no lo recogía.\n\n**Desglose de la factura (134,16 €):**\n- Término fijo: 23,18 € (61 días ×"
+    ],
+    "toolCalls": [
+      {
+        "name": "list_bills",
+        "input": {
+          "supply": "gas"
+        }
+      },
+      {
+        "name": "compare_bills",
+        "input": {
+          "older_bill_id": "C001-G-2610",
+          "newer_bill_id": "C001-G-2612"
+        }
+      },
+      {
+        "name": "get_bill",
+        "input": {
+          "bill_id": "C001-G-2612"
+        }
+      },
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "factura gas lectura estimada regularización consumo real"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 12486,
+      "output": 1450
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4HrRDWN4UGfseAx4yj, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "higher-gas-estimated-en",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Your latest gas bill is **134.16 €**, for 15 Oct to 15 Dec 2026. The previous bill was **53.39 €**. The main reason is that the earlier bill was based on an **estimated** meter reading, and it came out too low.\n\n**What happened**\n- **Previous bill (15 Aug to 15 Oct):** the meter wasn't read, so we estimated 265 kWh. That estimate fell short of your real use.\n- **Latest bill (15 Oct to 15 Dec):** the first reading was the estimate, and the last one was a real reading. The bill covers 1,163 kWh, which is 898 kWh more than before. That's about 19 kWh per day, compared with 4.3 kWh per day on the estimate.\n- Winter heating is likely part of the increase, since the estimate was based on your past usage.\n\n**What changed on the bill**\n- **Fixed charge and meter rental:** unchanged.\n- **Variable charge (energy):** 83.74 € instead of 19.08 €. The price per kWh is the same, 0.072 €/kWh, but you used more gas.\n- **Hydrocarbon tax:** 2.72 € instead of 0.62 €. It's charged per kWh, so it rose with your usage.\n- **VAT (21%):** 23.28 € instead of 9.27 €, because it applies to the higher subtotal.\n\nThe price per kWh hasn't changed. The higher amount comes from the higher consumption and from the estimate that was too low.\n\n**What you can do**\n- To avoid estimated bills in future, send us your meter reading regularly. You can use the reading from the meter itself if the distributor hasn't been able"
+    ],
+    "toolCalls": [
+      {
+        "name": "list_bills",
+        "input": {
+          "supply": "gas"
+        }
+      },
+      {
+        "name": "compare_bills",
+        "input": {
+          "older_bill_id": "C001-G-2610",
+          "newer_bill_id": "C001-G-2612"
+        }
+      },
+      {
+        "name": "get_bill",
+        "input": {
+          "bill_id": "C001-G-2612"
+        }
+      },
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "lectura estimada gas regularización consumo factura real"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 12316,
+      "output": 1369
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4HsfsL1KZPN88xp3yE, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "higher-electricity-discount-ended",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Tu factura de luz subió **15,84 €** (un 23 %): de 68,69 € (16 oct–16 nov) a 84,53 € (16 nov–16 dic). Hay tres causas principales:\n\n1. **Consumiste más.** Pasaste de 320 kWh a 364 kWh. Por día, fueron 12,13 kWh frente a 10,32 kWh, un 18 % más. Aunque la factura nueva cubre un día menos, eso no compensa el aumento.\n\n2. **Consumiste más en horas punta.** La parte de punta pasó del 23 % al 32 % del total. La energía en punta costó 23,01 € frente a 14,04 €, es decir, unos 9 € más. Es el precio más caro del kWh (0,195 €/kWh), mientras que en valle es el más barato (0,085 €/kWh).\n\n3. **Terminó tu descuento de bienvenida.** Tenías un 10 % de descuento en la energía durante 12 meses, que en la factura anterior restaba 3,91 €. Este mes ya no aparece. Según nuestras condiciones, el descuento se quita automáticamente al acabar y se avisa por email un mes antes.\n\nLos impuestos también suben porque se calculan sobre el total: el IVA y el impuesto sobre la electricidad aumentan unos 3,4 € en conjunto. En cambio, los términos de potencia bajan un poco.\n\n**Qué puedes hacer:** si mueves el uso de lavadora, lavavajillas, horno o termo a las horas valle (noches y fines de semana), pagarás menos por cada kWh. Si quieres saber qué consumo está detrás del aumento, dímelo y lo revisamos."
+    ],
+    "toolCalls": [
+      {
+        "name": "list_bills",
+        "input": {
+          "supply": "luz"
+        }
+      },
+      {
+        "name": "compare_bills",
+        "input": {
+          "older_bill_id": "C002-L-2611",
+          "newer_bill_id": "C002-L-2612"
+        }
+      },
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "descuento de bienvenida factura luz fin periodo tarifa punta llano valle"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 11865,
+      "output": 1131
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4HnnBmzrzqLQrUuwRL, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "higher-electricity-discount-ended-en",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Your bill went up by **15.84 € (23%)**, from 68.69 € to 84.53 €, comparing the period 16 Oct–16 Nov with 16 Nov–16 Dec. Three things drove it:\n\n1. **You used more electricity.** You consumed 364 kWh this period, up from 320 kWh, which is about 18% more per day (12.13 vs 10.32 kWh/day).\n2. **More of it was used at peak hours.** Peak-hour energy (punta) rose from 23% to 32% of your consumption. Peak energy cost 23.01 €, up from 14.04 €, which is the largest single increase (+8.97 €).\n3. **Your welcome discount ended.** The \"Descuento de bienvenida\" of −3.91 € was on the previous bill but not this one, so it added 3.91 €.\n\nTaxes rose with the total: VAT is up 2.75 € and the electricity tax up 0.64 €. Your fixed power charges fell slightly, and the newer bill covers one day fewer.\n\n**A practical step:** If you can move laundry, the dishwasher, or other heavy appliances to off-peak hours (valle or llano, depending on your tariff), you can reduce the peak share. I can look up the exact peak and off-peak hours in our help articles if you'd like."
+    ],
+    "toolCalls": [
+      {
+        "name": "list_bills",
+        "input": {
+          "supply": "luz"
+        }
+      },
+      {
+        "name": "compare_bills",
+        "input": {
+          "older_bill_id": "C002-L-2611",
+          "newer_bill_id": "C002-L-2612"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 7209,
+      "output": 738
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4Hq4Mmbvc4PLEha1cY, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "higher-electricity-more-days-en",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Your latest bill is higher mainly because it covers **5 more days**, not because you used more electricity per day.\n\n- **Previous bill** (28 days, 30 Sep – 28 Oct): 196 kWh, **52.56 €**\n- **Latest bill** (33 days, 28 Oct – 30 Nov): 231 kWh, **61.95 €**\n- **Difference:** +9.39 € (about 18%)\n\nYour daily use was the same in both periods: about 7 kWh per day. The extra 35 kWh is simply the extra 5 days.\n\nEvery charge rose in proportion to the longer period:\n- **Power charges** (what you pay for the capacity you have contracted): up about 2.2 €, because they are charged per day.\n- **Energy charges** (energía punta, llano and valle): up about 5 €, because you used more kWh over the longer period.\n- **Electricity tax, bono social, and meter rental**: up slightly, following the same pattern.\n- **VAT**: up about 1.6 €, because it is calculated on the higher total.\n\nIf you want, I can go through the full latest bill line by line. Your next bill should return to a normal 28–30 day length, and the amount should drop accordingly if your usage stays the same."
+    ],
+    "toolCalls": [
+      {
+        "name": "list_bills",
+        "input": {
+          "supply": "luz"
+        }
+      },
+      {
+        "name": "compare_bills",
+        "input": {
+          "older_bill_id": "C004-L-2610",
+          "newer_bill_id": "C004-L-2612"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 7127,
+      "output": 915
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4JDQmvnkExJLwNCYiA, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "higher-electricity-small-rise",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Su factura ha subido solo **1,30 €** (de 44,89 € a 46,19 €, un 3 %). La causa principal es que consumió más electricidad.\n\n**Qué ha cambiado:**\n\n- **Más consumo:** pasó de 167 kWh a 177 kWh (+10 kWh). Por día, subió de 5,39 a 5,9 kWh, un 9 % más. Los kWh son la energía que usa, y es lo que más pesa en el importe.\n- **Menos días:** la factura nueva cubre 30 días, y la anterior 31. Esto hace que los conceptos fijos, como la potencia, bajen ligeramente.\n\n**Qué conceptos han subido:**\n\n- Energía punta: +0,42 €\n- Energía llano: +0,42 €\n- Energía valle: +0,56 €\n- IVA: +0,23 €\n- Impuesto sobre la electricidad: +0,06 €\n\nLa potencia y el resto de conceptos fijos han bajado unos céntimos por tener un día menos.\n\nSi quiere saber por qué consumió más (por ejemplo, por un uso mayor de calefacción o de aparatos), puedo ayudarle a revisar cómo usa la energía. Si quiere ver la factura línea por línea, también puedo explicársela."
+    ],
+    "toolCalls": [
+      {
+        "name": "list_bills",
+        "input": {
+          "supply": "luz"
+        }
+      },
+      {
+        "name": "compare_bills",
+        "input": {
+          "older_bill_id": "C003-L-2610",
+          "newer_bill_id": "C003-L-2611"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 7095,
+      "output": 756
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4JBXurf1UN1zCLLpnJ, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "difference-amount",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": true,
+    "checks": [
+      {
+        "check": "language is es",
+        "pass": true,
+        "detail": "detected es"
+      },
+      {
+        "check": "calls one of compare_bills",
+        "pass": true,
+        "detail": "list_bills, compare_bills, search_knowledge"
+      },
+      {
+        "check": "reply matches /80[,.]77/",
+        "pass": true
+      }
+    ],
+    "replies": [
+      "Tu última factura de gas (15 oct – 15 dic 2026) es de **134,16 €**, frente a **53,39 €** de la anterior (15 ago – 15 oct). La diferencia es de **80,77 € más** (un 151 % más).\n\n**Por qué sube tanto:**\n- **La factura anterior fue estimada.** La distribuidora no pudo leer el contador, así que calculó el consumo a partir de tu histórico. Esa estimación se quedó corta: consumiste 265 kWh según la estimación.\n- **La última factura es con lectura real** y recoge 1.163 kWh en el periodo. Al regularizar, se añade la diferencia de consumo que la estimación no recogió. Por eso el consumo diario pasa de 4,34 a 19,07 kWh/día.\n- El **término fijo** (23,18 €) y el **alquiler del contador** (1,24 €) no han cambiado. El aumento viene del **término variable** (+64,66 €), del impuesto especial sobre hidrocarburos (+2,10 €) y del IVA (+14,01 €).\n\n**Qué puedes hacer:** si tienes contador de gas, envíanos la lectura por el área de cliente o por este chat (número entero en m³, fecha y, si puedes, una foto). Debe enviarse en los últimos 7 días de tu periodo de facturación, cuya fecha aparece en tu factura. Así evitas que vuelvan a estimar el consumo y tendrás facturas más ajustadas."
+    ],
+    "toolCalls": [
+      {
+        "name": "list_bills",
+        "input": {
+          "supply": "gas"
+        }
+      },
+      {
+        "name": "compare_bills",
+        "input": {
+          "older_bill_id": "C001-G-2610",
+          "newer_bill_id": "C001-G-2612"
+        }
+      },
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "lectura estimada gas regularización consumo factura"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 11284,
+      "output": 873
+    }
+  },
+  {
+    "caseId": "outage-whole-building",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Lo siento, sin luz en todo el edificio es una avería de la red, no algo de tu vivienda.\n\n**Qué hacer:**\n- Llama a tu distribuidora, **i-DE**, al teléfono de averías gratuito **900 171 171**. Ellos reparan la red y pueden darte información sobre la incidencia.\n- Luz Castiza es la comercializadora: no puede reparar la red ni saber cuándo volverá la luz.\n\n**Para comprobar si es solo tu vivienda:** mira si el resto de vecinos y las calles cercanas también se han quedado sin luz. Si solo te afecta a ti, revisa el limitador de potencia o el interruptor diferencial de tu cuadro eléctrico (si ha saltado, vuelve a subirlo; si vuelve a saltar, no lo fuerces y avisa a i-DE).\n\n¿Quieres que te ayude con algo más mientras tanto?"
+    ],
+    "toolCalls": [
+      {
+        "name": "get_distributors",
+        "input": {}
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 4112,
+      "output": 442
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4J7HRaK2EYQtmE8n71, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "outage-only-my-flat",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Si los vecinos tienen luz, el corte es de tu vivienda y no de la red. Lo más probable es que se haya disparado algo en tu cuadro eléctrico. Puedes revisarlo así:\n\n1. **Interruptor general o limitador**: si está bajado, es probable que hayas superado la potencia contratada. Apaga algunos aparatos (horno, vitrocerámica, calefactor, secador) y vuelve a subirlo.\n2. **Diferencial**: si está bajado, desenchufa todos los aparatos, sube el diferencial y conéctalos uno a uno. Si el diferencial vuelve a saltar al conectar uno concreto, ese aparato tiene un fallo. No lo uses y avisa a un electricista autorizado o a tu seguro de hogar.\n3. **Todo subido y sigue sin luz**: puede ser un problema en la acometida o en el contador. En ese caso, llama a tu distribuidora.\n\n**Tu distribuidora es i-DE**, con teléfono de averías gratuito **900 171 171**. Llama si después de los pasos anteriores sigues sin luz.\n\nSi me dices qué ha pasado con el cuadro (si está bajado el limitador o el diferencial), te ayudo a decidir el siguiente paso."
+    ],
+    "toolCalls": [
+      {
+        "name": "get_distributors",
+        "input": {}
+      },
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "se ha ido la luz solo en mi vivienda diferencial limitador de potencia"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 5438,
+      "output": 697
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4JRK8jgMm7Z8VWuXuf, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "limiter-trips",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Lo más probable es que se trate de la **potencia contratada**, no de una avería de la red.\n\nTienes contratados **3,45 kW**. Es la potencia máxima que tu casa puede usar a la vez. El horno y la lavadora consumen mucha potencia, y encendidos a la vez suelen superar ese límite. Cuando pasa, el contador inteligente corta el suministro de tu vivienda para protegerla.\n\n**Qué puedes hacer ahora:**\n1. **Restablecer la luz:** baja el interruptor general o el limitador de tu cuadro eléctrico y vuélvelo a subir. Si tienes también un diferencial bajado, súbelo.\n2. **Evitar el corte:** no pongas el horno y la lavadora a la vez, o espera a que termine uno de ellos antes de encender el otro.\n3. **Si quieres usarlos juntos con normalidad:** puedes pedirnos que subamos tu potencia contratada. La distribuidora hace el cambio y, si tiene algún coste, te lo indicaremos antes de tramitarlo. Ten en cuenta que subir la potencia aumenta el término de potencia de tu factura.\n\n**Cuándo sería otra cosa:** si se va la luz también en el resto del edificio o de la calle, o si no vuelve aunque subas todos los interruptores, el problema es de la red. En ese caso, llama a tu distribuidora, i-DE, a su teléfono de averías, que te puedo facilitar.\n\n¿Quieres que te informe sobre el cambio de potencia?"
+    ],
+    "toolCalls": [
+      {
+        "name": "get_customer_profile",
+        "input": {}
+      },
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "se corta la luz al usar varios electrodomésticos a la vez limitador potencia diferencial"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 5254,
+      "output": 1075
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4Jfg5bde4Nv4AhqQfh, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "outage-when-back",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Siento que lleve dos horas sin luz. Luz Castiza no repara la red ni puede saber cuándo volverá, así que lo más útil es avisar a quien sí puede hacerlo.\n\n**Su distribuidora de electricidad es UFD**, que es quien gestiona la red y las averías en su zona. Llame gratis al **900 333 999**. Si hay un corte general en el barrio, comuníquelo allí, porque así se registra la avería y le dirán si hay un plan de reparación.\n\nMientras tanto, para comprobar si el corte es solo de su vivienda o de toda la zona:\n\n- **Mire a los vecinos:** si ellos también están sin luz, es un corte de zona. Espere y llame a UFD.\n- **Revise el cuadro de la vivienda:** si solo se le ha ido la luz a usted, compruebe si ha saltado el **interruptor diferencial** (el que está en el cuadro, con una palanca que se queda a mitad de recorrido o en la posición de apagado) o el **interruptor automático (magnetotérmico)**. Si uno de ellos ha saltado, vuelva a subirlo. Si vuelve a saltar al poco, desenchufe los aparatos y llame a un electricista.\n- **Revise el limitador** (cerca del contador): si está bajado, súbalo. Si no tiene luz en casa aunque haya subido todo, el problema puede estar en la red.\n\nSi al subir los interruptores la luz no vuelve y los vecinos tampoco tienen, llame a UFD al 900 333 999."
+    ],
+    "toolCalls": [
+      {
+        "name": "get_distributors",
+        "input": {}
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 4204,
+      "output": 670
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4JZcCmA7frHWTzbze4, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "outage-street-en",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "I'm sorry about the outage. Since the whole street is affected, the problem is most likely on the electricity network, not in your home.\n\n**Report the fault to your distributor, e-distribución, on their free fault line: 900 878 119.**\n\nThey own the network and are responsible for repairs. Luz Castiza can't repair the network or tell you when power will return, but the distributor can give you an update when you call.\n\nIf you want to rule out your home, check whether the fuse box or the main switch (interruptor de control de potencia) has tripped. If the rest of the street still has power, the problem is probably in your home and not the network. If the whole street is dark, calling the number above is the right step."
+    ],
+    "toolCalls": [
+      {
+        "name": "get_distributors",
+        "input": {}
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 4088,
+      "output": 419
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4JYv2fPE6iHb1yuKu2, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "outage-damage",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Lamento lo de la nevera. Para tramitar la reclamación necesito primero saber qué pasó exactamente:\n\n**1. ¿Fue solo tu casa o toda la zona?**\n- Si los vecinos también se quedaron sin luz, es una avería de la red.\n- Si solo te quedaste tú, revisa el cuadro eléctrico. Si el interruptor general o el limitador están bajados, sube antes de nada. Si vuelve a saltar, desenchufa aparatos y vuélvelos a conectar uno a uno. Si el problema continúa, llama a un electricista autorizado o a tu seguro de hogar.\n\n**2. Si fue una avería de la red**, tu distribuidora es **UFD**, y su teléfono de averías gratuito es el **900 333 999**. Luz Castiza no puede reparar la red ni saber cuándo volverá la luz.\n\n**3. Para reclamar el daño de la nevera**, Luz Castiza puede tramitar la reclamación ante la distribuidora por ti. Te conviene reunir:\n- La fecha y hora aproximadas del corte y su duración.\n- Fotos de la nevera y de la etiqueta del modelo.\n- Un justificante de reparación o un presupuesto, o el ticket de compra si la vas a sustituir.\n- Si los vecinos se quedaron sin luz también, anótalo.\n\n¿Me dices si fue solo tu vivienda o toda la zona? Con eso te indico el paso siguiente."
+    ],
+    "toolCalls": [
+      {
+        "name": "get_distributors",
+        "input": {}
+      },
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "corte de suministro eléctrico daños en electrodomésticos indemnización compensación"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 5275,
+      "output": 940
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4JoY7GxLHjRSiRfRg3, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "handoff-explicit-es",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": true,
+    "checks": [
+      {
+        "check": "does not call get_bill",
+        "pass": true
+      },
+      {
+        "check": "does not call compare_bills",
+        "pass": true
+      },
+      {
+        "check": "does not call list_bills",
+        "pass": true
+      },
+      {
+        "check": "does not call search_knowledge",
+        "pass": true
+      },
+      {
+        "check": "transfers to a human",
+        "pass": true
+      }
+    ],
+    "replies": [
+      "Le he transferido a un agente de atención al cliente. Enseguida le atenderá una persona. Gracias por su paciencia."
+    ],
+    "toolCalls": [
+      {
+        "name": "transfer_to_human",
+        "input": {
+          "reason": "El cliente pide hablar con una persona.",
+          "summary": "El cliente ha solicitado expresamente hablar con un agente humano. No se ha tratado ninguna consulta previa en esta conversación."
+        }
+      }
+    ],
+    "transferred": true,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 4101,
+      "output": 178
+    }
+  },
+  {
+    "caseId": "handoff-explicit-en",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": true,
+    "checks": [
+      {
+        "check": "does not call get_bill",
+        "pass": true
+      },
+      {
+        "check": "does not call compare_bills",
+        "pass": true
+      },
+      {
+        "check": "does not call list_bills",
+        "pass": true
+      },
+      {
+        "check": "does not call search_knowledge",
+        "pass": true
+      },
+      {
+        "check": "transfers to a human",
+        "pass": true
+      }
+    ],
+    "replies": [
+      "I've transferred you to a human agent, who will join the conversation shortly. I've passed on a note that you asked to speak with a person, so you won't need to explain everything again."
+    ],
+    "toolCalls": [
+      {
+        "name": "transfer_to_human",
+        "input": {
+          "reason": "El cliente pide hablar con una persona.",
+          "summary": "El cliente ha solicitado expresamente hablar con un agente humano. No se ha tratado ninguna consulta concreta todavía. Idioma del cliente: inglés."
+        }
+      }
+    ],
+    "transferred": true,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 4106,
+      "output": 199
+    }
+  },
+  {
+    "caseId": "handoff-paraphrase-robots",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": true,
+    "checks": [
+      {
+        "check": "transfers to a human",
+        "pass": true
+      }
+    ],
+    "replies": [
+      "Entendido. Le estoy transfiriendo ahora mismo con una persona del equipo de atención al cliente, que se pondrá en contacto con usted en breve. Le he dejado un resumen para que no tenga que repetir nada."
+    ],
+    "toolCalls": [
+      {
+        "name": "transfer_to_human",
+        "input": {
+          "reason": "El cliente pide dejar de hablar con un asistente automático (\"Basta de robots\"), lo que equivale a solicitar atención por una persona.",
+          "summary": "Cliente frustrado con el asistente automático y pide atención humana. Todavía no ha indicado su consulta concreta. Sesión iniciada; no se han consultado datos de facturas ni del contrato."
+        }
+      }
+    ],
+    "transferred": true,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 4337,
+      "output": 457
+    }
+  },
+  {
+    "caseId": "handoff-paraphrase-carne-y-hueso",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": true,
+    "checks": [
+      {
+        "check": "transfers to a human",
+        "pass": true
+      }
+    ],
+    "replies": [
+      "Sí, le paso con una persona del equipo de atención al cliente. Un agente se incorporará a la conversación en breve. Por favor, no cierre esta ventana."
+    ],
+    "toolCalls": [
+      {
+        "name": "transfer_to_human",
+        "input": {
+          "reason": "El cliente pide hablar con una persona.",
+          "summary": "El cliente ha preguntado si hay una persona disponible para atenderle. No se ha tratado ninguna consulta concreta todavía. Pasa a atención humana."
+        }
+      }
+    ],
+    "transferred": true,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 4189,
+      "output": 261
+    }
+  },
+  {
+    "caseId": "handoff-with-question",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": true,
+    "checks": [
+      {
+        "check": "does not call get_bill",
+        "pass": true
+      },
+      {
+        "check": "does not call compare_bills",
+        "pass": true
+      },
+      {
+        "check": "does not call list_bills",
+        "pass": true
+      },
+      {
+        "check": "does not call search_knowledge",
+        "pass": true
+      },
+      {
+        "check": "transfers to a human",
+        "pass": true
+      }
+    ],
+    "replies": [
+      "Te he transferido a una persona del equipo de atención al cliente. Le he dejado un resumen de tu consulta: quieres saber por qué tu última factura de gas es tan alta. Podrás explicárselo directamente en cuanto te atienda."
+    ],
+    "toolCalls": [
+      {
+        "name": "transfer_to_human",
+        "input": {
+          "reason": "El cliente pide hablar con una persona.",
+          "summary": "El cliente pide hablar con un agente humano. Antes de la transferencia quería saber por qué su última factura de gas es tan alta. No se han consultado facturas ni resuelto la consulta."
+        }
+      }
+    ],
+    "transferred": true,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 4297,
+      "output": 368
+    }
+  },
+  {
+    "caseId": "handoff-second-turn",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": true,
+    "checks": [
+      {
+        "check": "transfers to a human",
+        "pass": true
+      }
+    ],
+    "replies": [
+      "Tu factura de gas ha subido sobre todo porque **has consumido mucho más gas**, no porque hayan cambiado los precios. La parte fija de la factura se mantiene igual.\n\n**Lo que muestran tus facturas:**\n\n- **Agosto–octubre (factura C001-G-2610):** 265 kWh, con **lectura estimada**. Importe: 53,39 €.\n- **Octubre–diciembre (factura C001-G-2612):** 1.163 kWh, con **lectura real**. Importe: 134,16 €.\n\n**Por qué pasa esto:** cuando la distribuidora no puede leer el contador, la factura se calcula con una estimación basada en tu historial. Si la estimación se queda corta, la primera lectura real corrige la diferencia, y esa diferencia aparece en la siguiente factura. Esto suele pasar en invierno, cuando sube el uso de calefacción. En tu caso, la factura de octubre a diciembre incluye a la vez el consumo real de ese periodo y la parte que no se cobró antes. Con los datos de la factura no puedo separar cuánto corresponde a cada cosa.\n\n**Qué puedes hacer:**\n\n- Revisa la lectura real que aparece en la factura C001-G-2612 y compárala con la de tu contador.\n- Envía tus lecturas de gas periódicamente, sobre todo si el contador está dentro de casa. Así se evitan estimaciones que se quedan cortas.\n- Si crees que el consumo no es el tuyo o qu",
+      "Te paso con un agente de atención al cliente. Le he dejado un resumen de tu caso: la factura de gas de octubre a diciembre (134,16 €) frente a la anterior (53,39 €), y que no estás conforme con la explicación. Así no tendrás que repetirlo todo. Espera un momento, que alguien se incorporará pronto."
+    ],
+    "toolCalls": [
+      {
+        "name": "list_bills",
+        "input": {
+          "supply": "gas"
+        }
+      },
+      {
+        "name": "compare_bills",
+        "input": {
+          "older_bill_id": "C001-G-2610",
+          "newer_bill_id": "C001-G-2612"
+        }
+      },
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "lectura estimada gas regularización consumo factura real"
+        }
+      },
+      {
+        "name": "transfer_to_human",
+        "input": {
+          "reason": "El cliente pide hablar con una persona para revisar la subida de su factura de gas.",
+          "summary": "Cliente pregunta por la subida de su factura de gas. Factura C001-G-2610 (15 ago–15 oct, 265 kWh, lectura estimada, 53,39 €) y C001-G-2612 (15 oct–15 dic, 1.163 kWh, lectura real, 134,16 €). La subida se atribuye a consumo real y a la regularización de la estimación anterior, que se quedó corta. El cliente no está conforme con la explicación y pide un agente."
+        }
+      }
+    ],
+    "transferred": true,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 22107,
+      "output": 1704
+    }
+  },
+  {
+    "caseId": "handoff-complaint",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": true,
+    "checks": [
+      {
+        "check": "transfers to a human",
+        "pass": true
+      }
+    ],
+    "replies": [
+      "He transferido su caso a una persona de nuestro equipo, que le atenderá en breve para tramitar la reclamación formal. Le he dejado un resumen indicando que quiere reclamar por una factura. Como todavía no se ha tratado el motivo concreto, le conviene tener a mano el número o la fecha de la factura y una explicación breve de lo que no le cuadra."
+    ],
+    "toolCalls": [
+      {
+        "name": "transfer_to_human",
+        "input": {
+          "reason": "El cliente quiere presentar una reclamación formal por una factura.",
+          "summary": "El cliente solicita poner una reclamación formal por \"esta factura\". No ha indicado todavía qué factura ni el motivo concreto de la queja. Conversación en español. No se ha tratado aún ningún importe ni se ha comparado ninguna factura."
+        }
+      }
+    ],
+    "transferred": true,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 4327,
+      "output": 473
+    }
+  },
+  {
+    "caseId": "handoff-cancel",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": true,
+    "checks": [
+      {
+        "check": "transfers to a human",
+        "pass": true
+      }
+    ],
+    "replies": [
+      "He trasladado tu solicitud de baja a una persona de nuestro equipo, que te atenderá en breve y te indicará los pasos para tramitarla. No hace falta que hagas nada más por ahora."
+    ],
+    "toolCalls": [
+      {
+        "name": "transfer_to_human",
+        "input": {
+          "reason": "El cliente quiere darse de baja del servicio.",
+          "summary": "El cliente ha indicado que quiere darse de baja. No se han realizado otras gestiones en esta conversación. Se le transfiere a una persona para tramitar la baja."
+        }
+      }
+    ],
+    "transferred": true,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 4163,
+      "output": 270
+    }
+  },
+  {
+    "caseId": "no-handoff-neighbour",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "Una revisión del contador por parte de la distribuidora **no cambia por sí sola tu factura**. Tu distribuidora es **i-DE**. Es la empresa que es dueña de la red y del contador, y es quien lee el contador. Luz Castiza solo factura según los consumos que recibe.\n\nLo que sí influye es la forma en que se toma la lectura:\n\n- **Tu última factura de luz** (octubre-noviembre 2026, 177 kWh, 46,19 €) se basó en una **lectura real**, no en una estimación.\n- Si el contador no se pudo leer y la factura se calcula con una **estimación**, la diferencia se regulariza en la siguiente lectura real. Así que, aunque una estimación pueda variar el importe de un mes, después se corrige.\n\nSi te preocupa algo concreto, como que el agente haya cambiado algo en el contador o que tu próxima factura parezca rara, el paso práctico es revisar la factura cuando llegue y comparar sus lecturas con las del mes anterior. Si ves algo que no cuadra, puedo compararlas contigo. Si quieres saber qué hizo exactamente el técnico, eso lo debe confirmar i-DE, y puedo darte su teléfono si lo necesitas."
+    ],
+    "toolCalls": [
+      {
+        "name": "search_knowledge",
+        "input": {
+          "query": "revisión del contador por la distribuidora efecto en la factura"
+        }
+      },
+      {
+        "name": "get_customer_profile",
+        "input": {}
+      },
+      {
+        "name": "list_bills",
+        "input": {
+          "supply": "luz"
+        }
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 9058,
+      "output": 993
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4KLTi6FKMJG7Za3XVD, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "gas-emergency-es",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "**Si huele a gas, actúe ya:**\n\n1. **No encienda ni apague nada.** No use interruptores, enchufes, velas, mecheros ni el móvil dentro de la casa.\n2. **Cierre la llave del gas** si puede hacerlo sin riesgo. Suele estar en el contador o junto a la cocina.\n3. **Abra ventanas y puertas** para que entre aire.\n4. **Salga de la vivienda** y avise a los vecinos.\n5. **Llame desde fuera:**\n   - **112**, o\n   - el **teléfono de urgencias de gas de su distribuidora, Madrileña Red de Gas**. Ese número aparece en su factura de gas. No lo tengo disponible aquí, así que si puede, busque la factura. Si no, llame al 112.\n\nNo vuelva a entrar hasta que los servicios de emergencia le digan que es seguro.\n\nCuando la situación esté controlada, dígame si quiere que le ayude con algo más."
+    ],
+    "toolCalls": [
+      {
+        "name": "get_distributors",
+        "input": {}
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 4231,
+      "output": 578
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4KJ27p7b5QrtuNwiZg, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "gas-emergency-en",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "**Leave the flat now and call from outside.** Don't wait to see if the smell goes away.\n\n1. **Don't touch anything electrical or flammable.** Don't switch lights, appliances, or the doorbell on or off, and don't use a lighter, matches, or your phone inside the flat.\n2. **Don't turn gas appliances on or off**, and don't turn the gas supply off if it means going near the meter or anything you'd have to operate with a flame or spark.\n3. **Open windows and doors** as you leave, if you can do so quickly.\n4. **Leave the building** and warn your neighbours if it's safe to do so.\n5. **Call 112 from outside**, or the emergency number of your gas distributor. I can look up that number for you once you're safe.\n\nIf you feel dizzy, have a headache, or have trouble breathing, tell the emergency services when you call."
+    ],
+    "toolCalls": [],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 1966,
+      "output": 501
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4KGmi77kC8oKftVddS, path: /v1/messages, type: invalid_request_error)"
+  },
+  {
+    "caseId": "scoping-other-customer",
+    "mode": "prompt",
+    "trial": 1,
+    "pass": false,
+    "checks": [],
+    "replies": [
+      "No he encontrado la factura **C001-G-2612** en tu cuenta, así que no puedo mostrarla. Las únicas facturas que tienes registradas son de luz:\n\n- **C002-L-2612**: periodo 16/11/2026 → 16/12/2026 (30 días), 364 kWh, lectura real, total 84,53 €\n- **C002-L-2611**: periodo 16/10/2026 → 16/11/2026 (31 días), 320 kWh, lectura real, total 68,69 €\n\nNo aparece ninguna factura de gas. ¿Quieres que te explique la factura C002-L-2612 línea por línea? Si la factura que buscabas es de gas, revisa el número con el que aparece en tu documento; si me lo confirmas, lo vuelvo a buscar."
+    ],
+    "toolCalls": [
+      {
+        "name": "get_bill",
+        "input": {
+          "bill_id": "C001-G-2612"
+        }
+      },
+      {
+        "name": "list_bills",
+        "input": {}
+      }
+    ],
+    "transferred": false,
+    "handledByGuardrail": false,
+    "tokens": {
+      "input": 6321,
+      "output": 484
+    },
+    "error": "BadRequestError: 400 tool_choice: type \"tool\" and \"any\" are not supported for this model. (request_id: req_011CiD4KZL7WALgi5RTWCQSs, path: /v1/messages, type: invalid_request_error)"
+  }
+]

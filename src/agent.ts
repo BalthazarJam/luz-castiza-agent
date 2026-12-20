@@ -61,13 +61,14 @@ Emergencias:
 export class Agent {
   readonly tools: ToolSession;
   readonly messages: Anthropic.MessageParam[] = [];
+  readonly usage = { inputTokens: 0, outputTokens: 0, modelCalls: 0 };
   private readonly client: Pick<Anthropic, "messages">;
   private readonly model: string;
   private readonly system: string;
 
   constructor(private readonly options: AgentOptions) {
     this.tools = createToolSession(options.customerId);
-    this.client = options.client ?? new Anthropic();
+    this.client = options.client ?? new Anthropic({ maxRetries: 5 }); // retry on rate limits
     this.model = options.model ?? process.env.AGENT_MODEL ?? "claude-haiku-5-5";
     this.system = systemPrompt(options.today ?? new Date().toISOString().slice(0, 10));
   }
@@ -97,6 +98,10 @@ export class Agent {
         tools: toolDefinitions,
         messages: this.messages,
       });
+
+      this.usage.modelCalls++;
+      this.usage.inputTokens += response.usage?.input_tokens ?? 0;
+      this.usage.outputTokens += response.usage?.output_tokens ?? 0;
 
       // Claude's reply (text and/or tool requests) becomes part of the history.
       this.messages.push({ role: "assistant", content: response.content });
