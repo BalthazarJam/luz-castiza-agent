@@ -139,7 +139,8 @@ function summarise(b: Bill) {
   return {
     id: b.id,
     supply: b.supply,
-    period: `${b.periodStart} → ${b.periodEnd}`,
+    periodStart: b.periodStart, // separate fields: v1's combined "start → end" string led to a wrong start date
+    periodEnd: b.periodEnd,
     days: b.days,
     totalKwh: b.consumption.totalKwh,
     kwhPerDay: b.consumption.kwhPerDay,

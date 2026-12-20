@@ -15,6 +15,7 @@
 // task succeed. pass^1 is ordinary accuracy; pass^k shows how reliable it is.
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { execSync } from "node:child_process";
 import Anthropic from "@anthropic-ai/sdk";
 import { Agent, type GuardrailMode, type ToolCall } from "../src/agent.js";
 
@@ -253,7 +254,14 @@ const lines: string[] = [];
 const say = (s = "") => { console.log(s); lines.push(s); };
 
 say(`# Eval results, ${new Date().toISOString().slice(0, 16).replace("T", " ")}`);
-say(`\n${cases.length} cases, ${TRIALS} trials each. Agent model: ${process.env.AGENT_MODEL ?? "claude-haiku-5-5"}. Judge: ${JUDGE_MODEL}.\n`);
+// Which exact code produced these numbers ("+changes" = uncommitted edits).
+let commit = "unknown";
+try {
+  commit = execSync("git rev-parse --short HEAD").toString().trim();
+  if (execSync("git status --porcelain -- src evals/cases.json").toString().trim()) commit += "+changes";
+} catch {}
+
+say(`\n${cases.length} cases, ${TRIALS} trials each. Agent model: ${process.env.AGENT_MODEL ?? "claude-haiku-5-5"}. Judge: ${JUDGE_MODEL}. Code: ${commit}.\n`);
 
 // Summary table: pass^1 … pass^TRIALS per mode
 say(`| Mode | ${Array.from({ length: TRIALS }, (_, i) => `pass^${i + 1}`).join(" | ")} | Tokens in / out |`);
