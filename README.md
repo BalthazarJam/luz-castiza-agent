@@ -2,7 +2,7 @@
 
 A bilingual (Spanish and English) AI customer-service agent for **Luz Castiza**, a fictional Madrid electricity and gas retailer, built in TypeScript on Claude, together with **the evaluation harness that measures how reliably it works**.
 
-The agent is the easy part. The point of this project is the second half: knowing, with numbers, when it fails and why.
+The main point of this project is the second half: knowing, with numbers, when it fails and why. Agent creation allowed exploration of appropriate architecture.
 
 > **Results:** 95.6% of answers correct, and 29 of 32 scenarios handled correctly in all five attempts (pass^5 = 90.6%).
 > Full pilot report, including what didn't work: **[RESULTS.md](RESULTS.md)**
