@@ -1,11 +1,11 @@
 // The evaluation harness.
 //
-//   npx tsx evals/run.ts --trials=1                quick smoke test, both modes
-//   npx tsx evals/run.ts --trials=5                the real run, both modes
-//   npx tsx evals/run.ts --trials=5 --guardrails=prompt  one mode only
-//   npx tsx evals/run.ts --trials=3 --only=handoff one category (or a case id)
+//   npx tsx evals/run.ts --trials=1                     quick smoke test (guardrails in code, the default)
+//   npx tsx evals/run.ts --trials=5 --guardrails=both   the comparison: code and prompt modes
+//   npx tsx evals/run.ts --trials=5 --guardrails=prompt prompt mode only
+//   npx tsx evals/run.ts --trials=3 --only=handoff      one category (or a case id)
 //
-// For every case, in every mode, it runs k independent conversations ("trials")
+// For every case, in every mode, it runs n independent conversations ("trials")
 // with a fresh agent, then scores each trial:
 //   1. code checks: tools called, transfer, text patterns, language   (free, exact)
 //   2. judge checks: a stronger model answers pass/fail per criterion   (for meaning)
@@ -52,7 +52,10 @@ type Trial = {
 
 const arg = (name: string) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split("=")[1];
 const TRIALS = Number(arg("trials") ?? 5); // n: how many runs of each case
-const MODES: GuardrailMode[] = arg("guardrails") ? [arg("guardrails") as GuardrailMode] : ["code", "prompt"]; // same flag name as chat.ts
+// Same flag and default as chat.ts: code unless told otherwise; "both" runs the comparison.
+const GUARDRAILS = arg("guardrails") ?? "code";
+if (!["code", "prompt", "both"].includes(GUARDRAILS)) throw new Error(`--guardrails must be code, prompt or both (got ${GUARDRAILS})`);
+const MODES: GuardrailMode[] = GUARDRAILS === "both" ? ["code", "prompt"] : [GUARDRAILS as GuardrailMode];
 const ONLY = arg("only");
 const CONCURRENCY = Number(arg("concurrency") ?? 4);
 const JUDGE_MODEL = process.env.JUDGE_MODEL ?? "claude-sonnet-5-5";

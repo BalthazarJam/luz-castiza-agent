@@ -96,7 +96,7 @@ The overall pass^1 did not change (95.6% both times), and **pass^5 rose from 28 
 
 ```bash
 git checkout v1-baseline && npx tsx evals/run.ts --trials=5
-git checkout main        && npx tsx evals/run.ts --trials=5 --guardrails=code
+git checkout main        && npx tsx evals/run.ts --trials=5
 ```
 
 Total API cost for all development and evaluation runs: $3.67.

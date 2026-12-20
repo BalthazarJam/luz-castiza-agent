@@ -54,8 +54,8 @@ npx tsx scripts/make-customers.ts               # generate data/customers.json
 npx tsx src/chat.ts C001                        # chat as Ana (gas bill); also C002, C003, C004 (English)
 npx tsx src/chat.ts C001 --guardrails=prompt    # same, with guardrails in the prompt only
 npx tsx src/tools-demo.ts --search              # try the tools without the model
-npx tsx evals/run.ts --trials=1                 # smoke test, both modes (a few cents)
-npx tsx evals/run.ts --trials=5 --guardrails=code     # the full evaluation (about $1)
+npx tsx evals/run.ts --trials=1                     # smoke test (guardrails in code by default; --guardrails=prompt for prompt only)
+npx tsx evals/run.ts --trials=5 --guardrails=both   # full evaluation, comparing both modes
 ```
 
 The first search downloads the embedding model (about 120 MB) and builds `data/index.json`.
