@@ -97,7 +97,8 @@ function codeChecks(c: Checks, replies: string[], calls: ToolCall[], transferred
 
 // ---------- 2. Judge checks ----------
 
-// The judge is forced to answer through a tool, so its verdict is always valid JSON.
+// The judge is asked to answer through a tool, so its verdict arrives as structured JSON
+// (judgeChecks falls back to reading JSON from text if it answers in text instead).
 const verdictTool: Anthropic.Tool = {
   name: "record_verdict",
   description: "Record a pass/fail verdict for each criterion.",
@@ -261,7 +262,7 @@ say(`# Eval results, ${new Date().toISOString().slice(0, 16).replace("T", " ")}`
 let commit = "unknown";
 try {
   commit = execSync("git rev-parse --short HEAD").toString().trim();
-  if (execSync("git status --porcelain -- src evals/cases.json").toString().trim()) commit += "+changes";
+  if (execSync("git status --porcelain -- src evals/cases.json evals/run.ts").toString().trim()) commit += "+changes";
 } catch {}
 
 say(`\n${cases.length} cases, ${TRIALS} trials each. Agent model: ${process.env.AGENT_MODEL ?? "claude-haiku-5-5"}. Judge: ${JUDGE_MODEL}. Code: ${commit}.\n`);

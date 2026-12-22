@@ -83,6 +83,7 @@ evals/
 
 ## What I'd do next
 
+- Fix the flaws found by reading the code rather than by the evals (a too-broad handoff pattern, language detection on very short messages, a Spanish-only fallback reply), each with a failing test case first. The evals only test the phrasings in the test set; reading the code finds what they can't. Full list in [DEVLOG.md](DEVLOG.md).
 - Find the cause of the one systematic error (a wrong previous-bill start date), at the source rather than in the prompt.
 - **Retrieval evals:** measure recall@k for raw customer wording versus queries written by Claude, across all cases rather than one spot check.
 - Rebuild the search index automatically when a document changes.

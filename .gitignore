@@ -1,3 +1,5 @@
 node_modules
 .env
 data/index.json
+.DS_Store
+PRIVATE-NOTES.md
